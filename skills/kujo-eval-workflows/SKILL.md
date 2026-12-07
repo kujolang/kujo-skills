@@ -113,9 +113,19 @@ Common check families:
 - Environment/HTTP: `env_var_equals`, `http_status`, `http_body_contains`.
 
 Use `retry` only for known flaky external surfaces, `depends_on` to skip
-downstream checks after prerequisite failures, and `timeout_seconds` for any
-command that could hang. Use `parallel_workers` for independent file-check
-fast paths when deterministic ordering still matters.
+downstream checks after prerequisite failures; Eval orders prerequisites before
+dependents and records blocked outcomes when prerequisites do not pass. Use
+`timeout_seconds` for any command that could hang. Command timing checks require
+a successful command, and command-backed snapshots require exit zero. Use
+`parallel_workers` for independent file-check fast paths when deterministic
+ordering still matters.
+
+Shell commands are bounded to 32 KiB after trimming, and stdout assertions
+require a complete capture within Eval's 10 MiB limit. `two_files_equal` is
+exact byte equality for regular files; missing, unreadable, or non-regular
+inputs are evaluator errors. Snapshot observations may use `content`, `path`,
+or `command` (in that precedence order); file inputs are workspace-relative
+and allowlisted, and strict evaluation rejects snapshot updates.
 
 ## Policy And CI
 
