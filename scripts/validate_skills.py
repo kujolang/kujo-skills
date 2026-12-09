@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -153,12 +154,18 @@ def validate_package(skill_names: set[str]) -> None:
         fail(f"stale Ruff wording found in: {stale}")
 
 
+def visible_markdown():
+    for directory, subdirectories, files in os.walk(REPO_ROOT):
+        subdirectories[:] = [name for name in subdirectories if not name.startswith(".")]
+        for name in (*subdirectories, *files):
+            if not name.startswith(".") and name.endswith(".md"):
+                yield Path(directory) / name
+
+
 def validate_markdown_links() -> None:
     missing = []
     pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-    for path in REPO_ROOT.rglob("*.md"):
-        if any(part.startswith(".") for part in path.relative_to(REPO_ROOT).parts):
-            continue
+    for path in visible_markdown():
         for target in pattern.findall(read_markdown(path)):
             target = target.strip()
             if not target:

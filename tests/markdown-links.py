@@ -24,5 +24,19 @@ class MarkdownLinks(TestCase):
                     validate_skills.validate_markdown_links()
 
 
+    def test_skips_hidden_paths_but_checks_visible_markdown_directories(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            hidden = root / ".generated"
+            hidden.mkdir()
+            (hidden / "ignored.md").write_text("[Missing](unknown.md)\n", encoding="utf-8")
+            (root / ".hidden.md").write_text("[Missing](unknown.md)\n", encoding="utf-8")
+            with patch.object(validate_skills, "REPO_ROOT", root):
+                validate_skills.validate_markdown_links()
+                (root / "broken.md").mkdir()
+                with self.assertRaisesRegex(ValueError, "expected a regular Markdown file"):
+                    validate_skills.validate_markdown_links()
+
+
 if __name__ == "__main__":
     main()
