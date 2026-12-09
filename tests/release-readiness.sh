@@ -5,6 +5,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 python3 scripts/validate_skills.py
+python3 tests/markdown-links.py
 python3 -m json.tool package.json >/dev/null
 python3 -m json.tool evals/trigger-queries.json >/dev/null
 python3 -m json.tool tests/eval.json >/dev/null

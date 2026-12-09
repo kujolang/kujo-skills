@@ -169,7 +169,7 @@ def validate_markdown_links() -> None:
                 target = target.split(maxsplit=1)[0]
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            local_target = unquote(target.split("#", 1)[0])
+            local_target = unquote(target.split("#", 1)[0].split("?", 1)[0])
             resolved = (path.parent / local_target).resolve()
             if local_target and (Path(local_target).is_absolute() or not resolved.is_relative_to(REPO_ROOT) or not resolved.exists()):
                 missing.append(f"{path.relative_to(REPO_ROOT)} -> {target}")
