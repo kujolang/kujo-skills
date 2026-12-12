@@ -42,7 +42,7 @@ When modifying this repository, read in this order:
 1. `README.md`
 2. `src/ai_sdk.kujo`
 3. `src/providers.kujo`
-4. `src/driver.kujo`, `src/openai_compatible_driver.kujo`, and provider-driver tests when native package behavior changes
+4. `src/provider_driver.kujo`, `src/openai_compatible_driver.kujo`, and provider-driver tests when native package behavior changes
 5. `src/model_catalog.kujo`, `examples/model_preferences.kujo`, and `scripts/generate_model_catalog.kujo` when model routing changes
 6. `src/provider_registry.kujo`, `src/provider_setup.kujo`, `src/provider_operations.kujo`, `examples/provider_quickstart.kujo`, and `docs/PROVIDER_SETUP.md` when provider discovery, setup, or provider operations change
 7. `docs/API_CONTRACT_POLICY.md`, `docs/KUJO_PROVIDER_PACKAGE_CONTRACT_V1.md`, `docs/PROVIDER_EXTENSION_GUIDE.md`, and `docs/TELEMETRY_INTEROPERABILITY.md`
@@ -97,7 +97,7 @@ Use `rg` for broad searches and exclude generated, dependency, cache, and output
 ## Sources Consulted
 
 - Status: repo-backed: `README.md`.
-- Status: repo-backed: `src/ai_sdk.kujo`, `src/providers.kujo`, `src/model_catalog.kujo`, `src/provider_registry.kujo`, `src/provider_setup.kujo`, `src/provider_operations.kujo`, `src/driver.kujo`, `src/openai_compatible_driver.kujo`, `src/watchdog_telemetry.kujo`.
+- Status: repo-backed: `src/ai_sdk.kujo`, `src/providers.kujo`, `src/model_catalog.kujo`, `src/provider_registry.kujo`, `src/provider_setup.kujo`, `src/provider_operations.kujo`, `src/provider_driver.kujo`, `src/openai_compatible_driver.kujo`, `src/watchdog_telemetry.kujo`.
 - Status: repo-backed: `examples/provider_quickstart.kujo`, `docs/PROVIDER_SETUP.md`, and `providers/certification.json`.
 - Status: repo-backed: `docs/API_CONTRACT_POLICY.md`, `docs/KUJO_PROVIDER_PACKAGE_CONTRACT_V1.md`, `docs/PROVIDER_EXTENSION_GUIDE.md`, `docs/TELEMETRY_INTEROPERABILITY.md`, `docs/audits/repository-hardening.md`.
 - Status: repo-backed: `tests/sdk_contract_tests.kujo`, `tests/provider_driver_contract_tests.kujo`, `tests/provider_driver_security_tests.kujo`, `tests/model_catalog_tests.kujo`, `tests/watchdog_telemetry_contract_tests.kujo`, `scripts/release_quality_gates.sh`.
