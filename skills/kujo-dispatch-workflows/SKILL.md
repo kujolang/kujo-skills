@@ -69,7 +69,7 @@ Machine-readable state, trace, and report artifacts include contract metadata su
 - Policy sources resolve through profile, config, environment, then explicit CLI allow/deny controls; CLI flags have final precedence.
 - Built-in profiles: `development`/`dev` is open, `staging` denies `flaky_reliability_tool`, and `production`/`prod` allows the known safe fixture/report tools while denying the flaky reliability tool.
 - Bounded concurrent execution applies only to dependency-ready tool steps marked `parallel_safe` with an `idempotency_key`; agent and human-decision steps stay serialized.
-- Workflow budgets, provider health circuits, run locks, atomic artifact writes, and state size diagnostics are v1.2 operational contracts. Preserve their JSON evidence and mutation audit records.
+- Workflow budgets, provider health circuits, run locks, atomic artifact writes, retained-host recovery, sourced resource accounting, bounded graph controls, and state size diagnostics are Dispatch 1.4 operational contracts. Preserve their JSON evidence and mutation audit records. Effect assurance beta and participant interoperability alpha remain experimental and opt-in.
 - Use `--allow-tools` and `--deny-tools` for focused policy tests, especially when changing `src/core/tool_policy.kujo`.
 - Default `--sources-dir`, `--output-root`, and `--config` handling is intentionally constrained. Only set `DISPATCH_ALLOW_ANY_SOURCES_DIR`, `DISPATCH_ALLOW_ANY_OUTPUT_ROOT`, or `DISPATCH_ALLOW_ANY_CONFIG_PATH` for explicit local validation.
 - Use `DISPATCH_SDK_DEBUG_OUTPUT=true` only for local bridge debugging because it exposes raw bridge stdout/stderr in parse-error details.
@@ -139,5 +139,5 @@ $KUJO_BIN test-run tests/dispatch_tests.kujo -v
 
 ## Sources Consulted
 
-- Status: repo-backed: `README.md`, `CHANGELOG.md`, `AGENTS.md`.
-- Status: repo-backed: `dispatch.kujo`, `src/cli/cli_args.kujo`, `src/workflows/workflow.kujo`, `src/workflows/loader.kujo`, `src/plugins/builtin_plugins.kujo`, `tests/dispatch_tests.kujo`, `docs/benchmarks.md`, `docs/production-operations.md`, `docs/UPGRADING_TO_1_2.md`.
+- Status: repo-backed: `README.md`, `CHANGELOG.md`, `AGENTS.md`, `docs/RELEASE_1_4_1.md`, `docs/UPGRADING_TO_1_3.md`.
+- Status: repo-backed: `dispatch.kujo`, `src/cli/cli_args.kujo`, `src/workflows/workflow.kujo`, `src/workflows/loader.kujo`, `src/plugins/builtin_plugins.kujo`, `tests/dispatch_tests.kujo`, `docs/benchmarks.md`, `docs/production-operations.md`, `docs/RELEASE_1_4_1.md`, `docs/UPGRADING_TO_1_3.md`.

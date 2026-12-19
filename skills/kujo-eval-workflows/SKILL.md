@@ -55,7 +55,7 @@ as scale/performance fixtures, not first-copy onboarding examples.
 ```
 
 Generated artifacts include `eval-report.<ext>`, `last_run.json`,
-`history.json`, `summary.json`, `last_failures.json`, `cli-summary.json`, and
+`history.json`, `summary.json`, `evaluation-result.json`, `last_failures.json`, `cli-summary.json`, and
 `artifact-manifest.json`. Treat `.eval_*`, `eval_results/`, report outputs, and
 snapshot updates as generated unless the task explicitly targets them.
 
@@ -168,7 +168,7 @@ Source map:
 - `main.kujo`: CLI dispatch and command orchestration.
 - `src/cli.kujo`: CLI parsing and help text.
 - `src/config.kujo`: suite loading, validation, known checks, policy normalization.
-- `src/checks.kujo`: 27 check implementations and command/file safety logic.
+- `src/checks.kujo`: 29 built-in check implementations and command/file safety logic.
 - `src/eval_core.kujo`: suite execution, retries, dependencies, comparison.
 - `src/report.kujo`: Markdown, HTML, JUnit, TAP, and NDJSON reports.
 - `src/snapshot.kujo`: snapshot listing, update, and comparison.
@@ -201,6 +201,11 @@ bash scripts/verify_docs_command_parity.sh
 bash scripts/verify_artifact_contract.sh
 bash scripts/release_quality_gates.sh
 ```
+
+Eval 2.0.0 uses exit status `0` for a passing gate, `1` for assertion failure,
+and `2` for inconclusive, incomplete, or invalid evaluation; consume the
+recorded gate verdict and coverage for release decisions. Use `version` for the
+CLI contract output; `--version` is not a dedicated alias.
 
 Use release/parity scripts' watchdog environment variables when local runtime
 capture is noisy or slow, especially `KUJO_EVAL_GATE_TIMEOUT_SECONDS`,

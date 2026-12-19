@@ -7,6 +7,8 @@ description: "Use this skill when running, configuring, testing, integrating, or
 
 Use Watchdog as the local observability layer and OpenAI-compatible proxy for Kujo AI apps, capturing model/tool telemetry, proxy lifecycle traces, session-scoped agent steps, native producer batches, guarded OTLP traces, token/cost estimates, named upstream usage, connected-source metadata, backup status, and rate-limit/auth audit events into SQLite while exposing dashboard/API views.
 
+Watchdog 2.0.0 keeps telemetry, delivery journals, retention writes, and exporter acknowledgements consistent under failure. Export queues are bounded per profile (`WDG_EXPORT_QUEUE_MAX_RECORDS` and `WDG_EXPORT_QUEUE_MAX_BYTES`), backups and pricing catalogs publish atomically, and costs remain estimates rather than invoices.
+
 ## Quick Start
 
 Default to the local repo unless the user points to another checkout:
