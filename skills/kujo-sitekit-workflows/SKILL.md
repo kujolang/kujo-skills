@@ -1,11 +1,11 @@
 ---
 name: kujo-sitekit-workflows
-description: "Use this skill when building, validating, consuming, or maintaining SiteKit 1.2 design-system artifacts: tokens, component schemas/templates/CSS, layout recipes, generated `dist/sitekit.css`, `dist/sitekit.js`, opt-in documentation recipes, `DESIGN.md`, accessibility/semantic standards, examples, snapshots, smoke tests, release checks, or SiteKit source/docs changes."
+description: "Use this skill when building, validating, consuming, or maintaining SiteKit 1.3 design-system artifacts: tokens, component schemas/templates/CSS, layout recipes, generated `dist/sitekit.css`, `dist/sitekit.js`, opt-in documentation recipes, `DESIGN.md`, accessibility/semantic standards, examples, snapshots, smoke tests, release checks, or SiteKit source/docs changes."
 ---
 
 # Kujo SiteKit Workflows
 
-Use SiteKit 1.2 as the source-driven, AI-readable design system for accessible, semantic, token-driven websites and interfaces. Treat tokens, schemas, templates, component CSS, recipes, behavior hooks, and standards as source of truth; generated outputs are distribution artifacts. The canonical skill is `kujo-site-kit-workflows`; keep this compatibility alias accurate but prefer the hyphenated name for new routing.
+Use SiteKit 1.3.1 as the source-driven, AI-readable design system for accessible, semantic, token-driven websites and interfaces. Treat tokens, schemas, templates, component CSS, recipes, behavior hooks, and standards as source of truth; generated outputs are distribution artifacts. The canonical skill is `kujo-site-kit-workflows`; keep this compatibility alias accurate but prefer the hyphenated name for new routing.
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ dist/fonts/*
 
 ## Workflow Notes
 
-- The package is stable at `1.2.0` but remains `private: true`; consumers copy or vendor `dist/`, or use the repo as a local dependency. Do not imply npm publication. Optional documentation recipes live under `dist/recipes/`, and the SiteKit CLI has its own package version and release path.
+- The package is stable at `1.3.1` but remains `private: true`; consumers copy or vendor `dist/`, or use the repo as a local dependency. Do not imply npm publication. SiteKit 1.3 adds 100 schema-backed components, 44 opt-in browser modules, and twelve offline reference applications. Optional documentation recipes live under `dist/recipes/`, and the SiteKit CLI has its own package version and release path.
 - `npm run build` regenerates reset, primitive and semantic tokens, theme overrides, base styles, components, utilities, `dist/sitekit.css`, optional behavior JS, and font assets.
 - `dist/sitekit.js` is optional progressive behavior for documented hooks: dropdowns, popovers, drawers, dialogs, tooltips, theme controls, mobile navigation, native scrollbar theming, and focus behavior.
 - `css/generated/*` is useful for source inspection; consumers should not manually assemble generated CSS.

@@ -43,7 +43,7 @@ Use this map to sanity-check routing fixtures and natural-language trigger behav
 | Scent context packs | `kujo-scent-workflows` |
 | Scout codebase intelligence scans | `kujo-scout-workflows` |
 | ShipCheck release readiness | `kujo-shipcheck-workflows` |
-| SiteKit 1.2 design-system tokens/components/dist/behavior/icons smoke/release checks/Workcell proof | `kujo-site-kit-workflows`, compatibility `kujo-sitekit-workflows` |
+| SiteKit 1.3 design-system tokens/components/dist/behavior/icons smoke/release checks/Workcell proof | `kujo-site-kit-workflows`, compatibility `kujo-sitekit-workflows` |
 | SSG builds, docs bridge, docs starter, parallel builds, WebMCP, Ability pack, release gates | `kujo-ssg-workflows` |
 | Spec task contracts | `kujo-spec-workflows` |
 | Tribunal decision evidence | `kujo-tribunal-workflows` |
