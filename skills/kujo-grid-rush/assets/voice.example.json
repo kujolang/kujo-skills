@@ -1,0 +1,43 @@
+{
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "model_id": "eleven_v4",
+  "settings": { "stability": 0.5 },
+  "bed_db": -3,
+  "duck_db": 14,
+  "attack_ms": 180,
+  "release_ms": 480,
+  "cues": [
+    {
+      "start": 0.25,
+      "end": 3.6,
+      "text": "One win looks good. Show me the whole run."
+    },
+    {
+      "start": 3.95,
+      "end": 7.2,
+      "text": "Two Kujo commands. Three hundred thirty-six comparisons.",
+      "spoken": "Two Koo-joe commands. Three hundred thirty-six comparisons."
+    },
+    {
+      "start": 11.35,
+      "end": 14.85,
+      "text": "Every warm run won. Thirty-eight cold losses."
+    },
+    {
+      "start": 15.2,
+      "end": 18.6,
+      "text": "One worker. A million entries. Warm cache."
+    },
+    {
+      "start": 19,
+      "end": 23.2,
+      "text": "Two hundred ninety-eight wins against Blood’s file finder."
+    },
+    {
+      "start": 26.6,
+      "end": 29.45,
+      "text": "Kujo Find. Try your own tree.",
+      "spoken": "Koo-joe Find. Try your own tree."
+    }
+  ]
+}

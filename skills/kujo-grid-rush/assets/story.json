@@ -1,0 +1,34 @@
+{
+  "product": "KUJO FIND",
+  "hook": ["One win looks good.", "Show me the whole run."],
+  "unit": "Linux comparisons",
+  "scope": "kujo find + standalone fd   /   vs Blood bfd",
+  "total": 336,
+  "groups": [
+    { "label": "Warm wins", "count": 176, "highlight": true },
+    { "label": "Cold wins", "count": 122, "highlight": true },
+    { "label": "Cold losses", "count": 38, "highlight": false }
+  ],
+  "summary": "wins against Blood bfd",
+  "detail": "All 176 warm comparisons won. The cold sweep fell short.",
+  "focus": {
+    "group": 0,
+    "offset": 36,
+    "title": "One million entries",
+    "context": "Default discovery  /  Linux  /  1 worker  /  warm cache",
+    "axis": "Median time in milliseconds",
+    "rows": [
+      ["kujo find", "110.682"],
+      ["Blood bfd", "122.638"],
+      ["Rust fd", "216.046"]
+    ]
+  },
+  "command": "kujo find --extension kujo . examples",
+  "invitation": "Find the files you need.",
+  "url": "kujolang.ai",
+  "sources": [
+    "https://github.com/kujolang/kujo/blob/e1c29899/docs/find/evidence/ordinary-runtime/round4/window-scores.md",
+    "https://github.com/kujolang/kujo/blob/e1c29899/docs/find/evidence/ordinary-runtime/round4/README.md",
+    "https://github.com/kujolang/kujo/blob/e1c29899/docs/RELEASE_NOTES_1_11_0.md"
+  ]
+}

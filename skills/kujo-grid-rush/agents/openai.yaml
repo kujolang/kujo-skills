@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kujo Grid Rush"
+  short_description: "Animate real results as a fast monochrome tile grid"
+  default_prompt: "Use $kujo-grid-rush to make a fast monochrome Kujo video from the supplied results."
