@@ -12,6 +12,14 @@ class PipelineTests(unittest.TestCase):
   p.init(self.w,p.SKILL/'examples/release.example.json')
   self.plan=p.read(p.SKILL/'examples/plan.example.json');p.save(self.w/'plan.json',self.plan)
  def tearDown(self):self.temp.cleanup()
+ def test_brand_drift_on_resume(self):
+  p.prepare(self.w)
+  for asset in ('kujo-logomark.svg','fonts/DepartureMono-Regular.woff2'):
+   path=self.w/'assets'/asset
+   original=path.read_bytes()
+   path.write_bytes(b'substitute')
+   with self.assertRaisesRegex(p.Stop,'Kujo brand asset'):p.prepare(self.w)
+   path.write_bytes(original)
  def test_release_facts_are_required_and_refs_known(self):
   self.plan['fact_refs']['proof']=['invented'];p.save(self.w/'plan.json',self.plan)
   with self.assertRaises(p.Stop):p.prepare(self.w)

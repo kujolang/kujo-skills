@@ -7,7 +7,7 @@ The compiler uses the same primitives an agent can import into a native composit
 | hero / thesis | Short grounded assertion plus optional evidence | Hero intro, thesis frame, oversized claim / principle wordmark; mask/type/zoom |
 | product | Actual image/video capture or terminal artifact | UI focus/crop, spotlight, zoom-to-detail, panel/modal expand, cursor/tap, result resolve |
 | artifacts | Actual captured outputs | Capability montage / artifact stack; fan/cascade; split long montages into independent shots |
-| identity | Supplied logo/logomark, exact product/version, CTA | Shared end-card / micro sting; logo resolve, loop resolve |
+| identity | Bundled Kujo site SVG, exact product/version, CTA | Shared end-card / micro sting; logo resolve, loop resolve |
 | code / terminal / diff | Local actual excerpt file, <=24 lines | Sequential line reveal, representative before/after excerpts, line focus, interface reveal, trace/log/test output; never fabricate a pass/fail result |
 | flow | 2–5 source-backed `nodes` | Handoff boundary, call flow/dependency chain, connector reveal; use an authentic diagram asset for a branching graph |
 | contrast | Exactly two comparable proof assets | Before/after split, result comparison, evidence/quote contrast; match capture framing |

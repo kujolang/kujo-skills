@@ -111,6 +111,9 @@ def prepare(w):
   dest=w/src.relative_to(TEMPLATE)
   if src.is_dir():dest.mkdir(parents=True,exist_ok=True)
   elif not dest.exists():shutil.copy2(src,dest)
+ for entry in read(TEMPLATE/'assets-manifest.json')['assets']:
+  if entry['path'].endswith(('.svg','.woff2')) and hashlib.sha256((w/entry['path']).read_bytes()).hexdigest()!=entry['sha256']:
+   raise Stop('Restore the original Kujo brand asset: '+entry['path'])
  copy=p['copy'];values={**copy,'product':r['product'],'title':r['product']+' '+r['version'],'version':r['version'],'url':r['url'],'disclaimer':'ILLUSTRATIVE WORKFLOW' if p['screen_mode']=='illustration' else 'SOURCE-VERIFIED EXAMPLE'}
  template=(TEMPLATE/'index.html').read_text()
  def replacement(match):

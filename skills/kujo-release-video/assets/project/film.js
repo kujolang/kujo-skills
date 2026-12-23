@@ -23,7 +23,6 @@ for(let i=0;i<96;i++){
 const tl=gsap.timeline({paused:true});
 tl.set('#lockup',{scale:1,y:0,opacity:1,filter:'blur(0px)'},0);
 tl.set(['#corner','#footer'],{color:'#060606'},0);
-tl.set('#corner .corner-mark',{filter:'invert(0)'},0);
 tl.set('#grid',{opacity:.55},0);
 tl.set(['#speed-visual','#task-camera','#loop-visual','#proof-visual'],{autoAlpha:0},0);
 tl.set('#proof-visual',{scaleY:1},0);
@@ -48,10 +47,8 @@ tl.fromTo('#ai-moves',{y:240},{y:0,duration:.32,ease:'power4.out'},B.speed);
 tl.fromTo('#fast',{x:650},{x:0,duration:.36,ease:'expo.out'},B.speed+.14);
 tl.fromTo('#speed-bars i',{x:400,opacity:0},{x:0,opacity:1,duration:.28,stagger:.055,ease:'power3.out'},B.speed+.2);
 tl.set(['#corner','#footer'],{color:'#f9f9f9'},B.speed);
-tl.set('#corner .corner-mark',{filter:'invert(1)'},B.speed);
 tl.to('#speed-visual',{y:-1080,duration:.32,ease:'power4.inOut'},B.task-.12);
 tl.set(['#corner','#footer'],{color:'#060606'},B.task+.08);
-tl.set('#corner .corner-mark',{filter:'invert(0)'},B.task+.08);
 // Typing is indexed opacity, so backward/forward frame seeking is exact.
 tl.set('#task-camera',{autoAlpha:1},B.task);
 tl.fromTo('#task-camera',{scale:.82,y:150,rotation:-3},{scale:1,y:0,rotation:0,duration:.48,ease:'power4.out'},B.task);
@@ -81,7 +78,6 @@ tl.to('#loop-visual',{y:-75,opacity:0,duration:.24,ease:'power3.in'},B.proof-.1)
 // Results arrive with separated 12-frame beats; checks draw after their rows settle.
 tl.set('#proof-visual',{autoAlpha:1},B.proof);
 tl.set(['#corner','#footer'],{color:'#f9f9f9'},B.proof);
-tl.set('#corner .corner-mark',{filter:'invert(1)'},B.proof);
 tl.fromTo('#proof-title',{y:70,filter:'blur(8px)'},{y:0,filter:'blur(0px)',duration:.4,ease:'power4.out'},B.proof);
 B.checks.forEach((time,i)=>{tl.to(`#receipt-${i}`,{x:0,opacity:1,duration:.25,ease:'power3.out'},time);tl.to(`#receipt-${i} .check-path`,{strokeDashoffset:0,duration:.24,ease:'power2.out'},time+.18);});
 tl.to('#stop-stamp',{y:0,opacity:1,duration:.23,ease:'power3.out'},10.62);
@@ -93,7 +89,6 @@ tl.set('#proof-visual',{autoAlpha:0},B.end+.48);
 tl.set('#lockup',{y:0,scale:.94,opacity:1,filter:'blur(0px)'},B.end+.19);
 tl.set('#closing-rule',{autoAlpha:0},B.end+.5);
 tl.set(['#corner','#footer'],{color:'#060606'},B.end+.5);
-tl.set('#corner .corner-mark',{filter:'invert(0)'},B.end+.5);
 tl.to('#lockup',{scale:1,opacity:1,duration:.55,ease:'power3.out'},B.end+.19);
 tl.to('#grid',{opacity:.55,duration:.1},B.loopReset);
 tl.set('#lockup',{scale:1,y:0,opacity:1,filter:'blur(0px)'},B.loopReset);

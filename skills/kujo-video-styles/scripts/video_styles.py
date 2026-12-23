@@ -25,7 +25,7 @@ RECIPES = {
 }
 COMPONENTS = {'hero','product','artifacts','thesis','identity','terminal','code','diff','flow','contrast','steps','kinetic','metric','quote'}
 MOTIONS = {'mask','zoom','fan','type','logo','focus','cursor','expand','push','code','connector','stagger','metric'}
-BRAND = {'background':'#f9f9f9','foreground':'#060606','muted':'#555555','accent':'#060606','danger':'#a52422','success':'#28613a','fontDisplay':'Departure Mono','fontBody':'Arial','fontMono':'Departure Mono','logo':'','logomark':''}
+BRAND = {'background':'#f9f9f9','foreground':'#060606','muted':'#555555','accent':'#060606','danger':'#a52422','success':'#28613a','fontDisplay':'Departure Mono','fontBody':'Departure Mono','fontMono':'Departure Mono','logo':'','logomark':''}
 PROOF_KINDS = {'ui','terminal','code','log','diagram','browser','artifact'}
 
 class Invalid(ValueError): pass
@@ -121,6 +121,7 @@ def normalize(b):
     unknown=set(result['brand_profile'])-set(BRAND)
     need(not unknown,'unknown brand tokens: '+', '.join(sorted(unknown)))
     for k,v in result['brand_profile'].items():
+        if k.startswith('font'):need(v=='Departure Mono','Kujo typography requires Departure Mono')
         need(isinstance(v,str) and not any(c in v for c in ';{}<>\n'), 'invalid brand token '+k)
     return result
 
@@ -253,7 +254,9 @@ def validate(root):
     if p.get('audio_master'):
         local(root,p['audio_master']);need(nonempty(p.get('audio_provenance')),'master requires audio provenance')
     for k in ('logo','logomark'):
-        if b['brand_profile'].get(k):local(root,b['brand_profile'][k])
+        if b['brand_profile'].get(k):
+            supplied=local(root,b['brand_profile'][k])
+            need(hashlib.sha256(supplied.read_bytes()).hexdigest()=='cecb66eae65116fadf29a93ce3adae28956b17cfaf1e8d9e0910c280935ef412','Use the complete kujolang.ai SVG or omit the logo override')
     return b,p,{'status':'structural-pass','factual_review':'required','creative_review':'required','duration':round(start,6),'evidence_ratio':round(grounded/start,4)}
 
 def esc(s):return html.escape(str(s),quote=True)
@@ -308,8 +311,12 @@ def prepare(root):
         shutil.copy2(original,out/'media'/name)
         return 'media/'+name
     for a in compiled_b['proof_assets']:a['render_path']=bundle(a['path'])
-    for key in ('logo','logomark'):
-        if tokens[key]:tokens[key]=bundle(tokens[key])
+    for entry in read(vendor.parent/'assets-manifest.json')['assets']:
+        if entry['path'].endswith(('.svg','.woff2')):
+            original=vendor.parent/entry['path']
+            need(hashlib.sha256(original.read_bytes()).hexdigest()==entry['sha256'],'Restore '+entry['path'])
+    shutil.copy2(vendor/'kujo-logomark.svg',out/'kujo-logomark.svg')
+    tokens.update(logo='kujo-logomark.svg',logomark='kujo-logomark.svg')
     compiled_b['brand_profile']=tokens
     # All rendered media is bundled inside the composition for portable native renders.
     scenes=[];start=0;cue_map=[];sample_times=set();compiled_beats=[]
@@ -330,7 +337,7 @@ def prepare(root):
     payload={'brief':compiled_b,'plan':dict(p,beats=compiled_beats),'brand':tokens}
     (out/'content.js').write_text('window.KUJO = '+json.dumps(payload,ensure_ascii=True).replace('<','\\u003c')+';\n')
     write(out/'hyperframes.json',{'authoringSkill':b['base_workflow'],'paths':{'compositions':'compositions','assets':'assets'}})
-    write(root/'brand-tokens.json',dict(BRAND,**b['brand_profile']))
+    write(root/'brand-tokens.json',tokens)
     write(root/'audio-cues.json',cue_map)
     write(root/'voiceover.json',dict(b['resolved_voice'],enabled=b['voiceover'] is not False,
         cues=[{'id':beat['id'],'start':beat['start'],'end':round(beat['start']+beat['duration'],6),

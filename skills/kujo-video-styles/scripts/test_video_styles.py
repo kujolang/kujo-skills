@@ -34,8 +34,19 @@ class Styles(unittest.TestCase):
                     self.assertEqual(result['status'],'structural-pass')
                     self.assertTrue((root/'composition/index.html').is_file())
                     self.assertEqual(v.read(root/'render-metadata.json')['status'],'not-rendered')
-                    self.assertTrue(result['snapshot_times'])
                     self.assertNotIn('src="../',(root/'composition/index.html').read_text())
+                    self.assertTrue(result['snapshot_times'])
+                    self.assertIn('class="logo" src="kujo-logomark.svg"',(root/'composition/index.html').read_text())
+                    tokens=v.read(root/'brand-tokens.json')
+                    for key in ('fontBody','fontDisplay','fontMono'):
+                        self.assertEqual(tokens[key],'Departure Mono')
+                    self.assertTrue((root/'composition'/tokens['logomark']).is_file())
+    def test_rejects_brand_substitutes(self):
+        fixture(self.root,'kinetic-release-drop')
+        brief=v.read(self.root/'brief.json')
+        for profile in ({'fontBody':'Arial'},{'logo':'proof.svg'}):
+            v.write(self.root/'brief.json',dict(brief,brand_profile=profile))
+            with self.assertRaisesRegex(v.Invalid,'Departure Mono|kujolang.ai'):v.prepare(self.root)
     def test_routes_preserve_intent_and_source(self):
         for b,style,base in [
             ({'single_interaction':True,'duration_target':10},'apple-style-micro-launch','motion-graphics'),

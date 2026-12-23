@@ -14,7 +14,7 @@ const errors=[];
 try{
 const page=await browser.newPage();await page.setViewport({width:1920,height:1080,deviceScaleFactor:1});page.on('pageerror',e=>errors.push(String(e)));
 await page.goto(`http://127.0.0.1:${server.address().port}`,{waitUntil:'networkidle0'});await page.evaluate(()=>document.fonts.ready);
-assert(await page.evaluate(()=>document.fonts.check('44px Departure')),'Departure font unavailable');
+assert(await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.replace(/["']/g,'')==='Departure Mono' && f.status==='loaded')),'Departure font unavailable');
 const seek=async(t)=>{await page.evaluate(t=>{window.__timelines['kujo-release'].seek(t,false);document.querySelectorAll('.clip').forEach(el=>{const start=Number(el.dataset.start),end=start+Number(el.dataset.duration);el.style.visibility=t>=start&&t<end?'visible':'hidden';});},t);};
 const capture=async(t)=>{await seek(t);return sharp(Buffer.from(await page.screenshot())).removeAlpha().raw().toBuffer();};
 const points=[0,.5,1.8,2.3,3.2,3.75,4.2,5.1,5.8,6.2,6.7,7.2,7.7,8.2,8.9,9.3,9.8,10.4,11.3,12,12.5,13.2,14.958333];
@@ -26,7 +26,7 @@ for(const t of [10.4,3.75,13.2,0,7.7,5.1,1.8])await compare(t);
 assert(expected.get(0).equals(expected.get(14.958333)),'Opening and final composition frames differ');assert.deepEqual(errors,[]);
 const out=path.join(root,'output/qa-frames');fs.mkdirSync(out,{recursive:true});
 for(let i=0;i<points.length;i++){await seek(points[i]);await page.screenshot({path:path.join(out,`frame-${String(i).padStart(2,'0')}.png`)});}
-fs.writeFileSync(path.join(root,'output/seek-verification.json'),JSON.stringify({ok:true,forwardReverseSamples:points.length,maximumDifference,maximumMeanDifference,pixelTolerance:'max 3/255 and mean below 0.001/255; Chromium subpixel rounding',randomSeekSamples:7,loopBoundary:'pixel-identical source frames',font:'Departure loaded',runtimeErrors:errors,chrome:await browser.version()},null,2)+'\n');
+fs.writeFileSync(path.join(root,'output/seek-verification.json'),JSON.stringify({ok:true,forwardReverseSamples:points.length,maximumDifference,maximumMeanDifference,pixelTolerance:'max 3/255 and mean below 0.001/255; Chromium subpixel rounding',randomSeekSamples:7,loopBoundary:'pixel-identical source frames',font:'Departure Mono loaded',runtimeErrors:errors,chrome:await browser.version()},null,2)+'\n');
 run('ffmpeg',['-v','error','-y','-framerate','1','-i',path.join(out,'frame-%02d.png'),'-vf','scale=480:270,tile=4x6:padding=6:margin=6:color=0x777777','-frames:v','1',path.join(root,'output/source-contact-sheet.jpg')]);
 if(fs.existsSync(path.join(root,'output/release-silent.mp4'))){
 run('ffmpeg',['-v','error','-y','-i','output/release-silent.mp4','-vf','fps=2,scale=480:270,tile=5x6:padding=6:margin=6:color=0x777777','-frames:v','1','output/contact-sheet.jpg']);

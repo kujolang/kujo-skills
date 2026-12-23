@@ -45,7 +45,8 @@
     },
     {
       "path": "skills/kujo-release-video/assets/project/film.js",
-      "source_sha256": "877d7cfc588f90c2f9c995e2df3aebec73a4a38048d088b90d76aa0f3cd1f44d"
+      "source_sha256": "877d7cfc588f90c2f9c995e2df3aebec73a4a38048d088b90d76aa0f3cd1f44d",
+      "installed_sha256": "6aa2b48d34ef50c07bec61bc0eb969d49474044bae562f4aa32f54229730e1d9"
     },
     {
       "path": "skills/kujo-release-video/assets/project/hyperframes.json",
@@ -83,7 +84,8 @@
     },
     {
       "path": "skills/kujo-release-video/assets/project/scripts/qa.mjs",
-      "source_sha256": "d7905664c840df0a7130ab71f9e5e1e000ec7a5611a4529752111b0462dd3698"
+      "source_sha256": "d7905664c840df0a7130ab71f9e5e1e000ec7a5611a4529752111b0462dd3698",
+      "installed_sha256": "77dfd968aa8d1c9e362bc6c6230fb3c109f8849e53272f5bf3aaf32da65acc01"
     },
     {
       "path": "skills/kujo-release-video/assets/project/scripts/render.mjs",
@@ -107,7 +109,8 @@
     },
     {
       "path": "skills/kujo-release-video/assets/project/style.css",
-      "source_sha256": "31813a4cfff7278b6468ebb0a792edf44bf7ce379a1dc1ea4121ae2f49a4b7df"
+      "source_sha256": "31813a4cfff7278b6468ebb0a792edf44bf7ce379a1dc1ea4121ae2f49a4b7df",
+      "installed_sha256": "e00703fae9d119953029ebd8a5b679a95df6b4d14866eebc7831ceff4661b2bb"
     },
     {
       "path": "skills/kujo-release-video/assets/project/timing.js",
@@ -144,12 +147,12 @@
     {
       "path": "skills/kujo-release-video/scripts/release_video.py",
       "source_sha256": "6635d52c2638b034e01571c1c80fe905a1565ec745be0ccef1020ccf6f99c80d",
-      "installed_sha256": "e9f84b9a7b196efff63715c4d0c979560935cb5ae5f7f812d226b54d395cd3ad"
+      "installed_sha256": "3716b81bf641246e36d706efe356b183954cb8e8d410a6b8fefdcf6c7c5caaf0"
     },
     {
       "path": "skills/kujo-release-video/scripts/test_pipeline.py",
       "source_sha256": "32cffa22bb95d4381c55888e2f077671264b8016d162a0535ec10008bcaa1db3",
-      "installed_sha256": "b419b3267116815424c7d097338b148557a83306bb040c857c93a41772b5a4b5"
+      "installed_sha256": "d951d058cf67558379e0c8fa4624f115c3be6f866a0a0dc8f9d62a730fc63f77"
     },
     {
       "path": "skills/kujo-video-styles/SKILL.md",
@@ -169,7 +172,8 @@
     },
     {
       "path": "skills/kujo-video-styles/assets/style.css",
-      "source_sha256": "3542871852062eeff495c6db4c66afc2d930b3de06700a5b8fa043ea8a8c0a37"
+      "source_sha256": "3542871852062eeff495c6db4c66afc2d930b3de06700a5b8fa043ea8a8c0a37",
+      "installed_sha256": "756d65e399f140f1fe10aaf7c0f453f6563f2625999b57e68efecfa8e01472f9"
     },
     {
       "path": "skills/kujo-video-styles/references/00-shared-contract.md",
@@ -249,7 +253,8 @@
     },
     {
       "path": "skills/kujo-video-styles/scripts/test_browser.mjs",
-      "source_sha256": "752b53f6b091a025ebf77e9cf4ac5552edb44109e064675e6c8b72341b3ccdc8"
+      "source_sha256": "752b53f6b091a025ebf77e9cf4ac5552edb44109e064675e6c8b72341b3ccdc8",
+      "installed_sha256": "1d37b0e89289d5cb1e237e2936e8c9903c807cc2b2e90d4917195b900edf4f3e"
     },
     {
       "path": "skills/kujo-video-styles/scripts/test_motion.cjs",
@@ -257,11 +262,13 @@
     },
     {
       "path": "skills/kujo-video-styles/scripts/test_video_styles.py",
-      "source_sha256": "14894db27e721ffd1a2daaaf8be1dc17e7586709fd4d4e32602acff12bc2149e"
+      "source_sha256": "14894db27e721ffd1a2daaaf8be1dc17e7586709fd4d4e32602acff12bc2149e",
+      "installed_sha256": "499dac6fa8fb76d3086d3507a20bafe18e15f747a82d5435b0d38883da1ca614"
     },
     {
       "path": "skills/kujo-video-styles/scripts/video_styles.py",
-      "source_sha256": "6b989199375d2fe2c2b25078f497093a73ae794e65e513381189b0d557db8957"
+      "source_sha256": "6b989199375d2fe2c2b25078f497093a73ae794e65e513381189b0d557db8957",
+      "installed_sha256": "9906abb12d4a31929cdf868ee1a2d32ad5ba7a2cebc21f971ef8b41e855e20f1"
     }
   ]
 }

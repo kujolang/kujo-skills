@@ -21,6 +21,7 @@ try {
   page.on('requestfailed',r=>errors.push(r.url()+': '+r.failure()?.errorText));
   await page.goto(pathToFileURL(join(resolve(dir),entry.name,'composition/index.html')).href);
   await page.evaluate(()=>document.fonts.ready);
+  assert(await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.replace(/["']/g,'')==='Departure Mono' && f.status==='loaded')),entry.name+' missing font');
   const data=await page.evaluate(()=>({width:Number(document.getElementById('film').dataset.width),height:Number(document.getElementById('film').dataset.height),beats:KUJO.plan.beats}));
   await page.setViewport({width:data.width,height:data.height,deviceScaleFactor:1});
   const samples=data.beats.map(b=>b.start+b.duration/2);
@@ -30,9 +31,14 @@ try {
    const bad=await page.evaluate(index=>{
     const scene=document.getElementById(`scene-${index}`); const rect=scene.getBoundingClientRect();
     const issues=[];
+    if(scene.classList.contains('identity')){
+     const mark=scene.querySelector('.logo');
+     if(!mark?.naturalWidth||mark.getBoundingClientRect().height<30)issues.push('missing Kujo mark');
+    }
     if(Number(getComputedStyle(scene).opacity)<0.99)issues.push('active scene invisible');
     for(const el of scene.querySelectorAll('h1,.support,.eyebrow,.caption,.code-line,.node')){
      if(!el.textContent.trim())continue;
+     if(!getComputedStyle(el).fontFamily.includes('Departure Mono'))issues.push('wrong typeface');
      const r=el.getBoundingClientRect();
      if(r.width<=0||r.height<=0)issues.push('collapsed '+el.className);
      if(r.left<rect.left-1||r.right>rect.right+1||r.top<rect.top-1||r.bottom>rect.bottom+1)issues.push('outside canvas '+el.className);
