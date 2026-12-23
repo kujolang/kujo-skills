@@ -1,7 +1,7 @@
-import { loadImage, createCanvas, GlobalFonts, Path2D } from "@napi-rs/canvas";
+import { loadImage, createCanvas } from "@napi-rs/canvas";
 import { readFileSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
-import woff from "wawoff2";
+import { logo } from "./brand.mjs";
 import { plan } from "./timeline.mjs";
 const story = JSON.parse(readFileSync("story.json", "utf8"));
 function check(value) {
@@ -38,7 +38,7 @@ if (!story.chapters) {
     throw Error("Expected 1–6 steps and four 6-field proofs");
 }
 function fit(text, width, max) {
-  c.font = max + "px Departure";
+  c.font = max + "px 'Departure Mono'";
   const size = Math.min(
     max,
     Math.floor((max * width) / c.measureText(text).width),
@@ -46,22 +46,6 @@ function fit(text, width, max) {
   if (size < 28) throw Error("Shorten copy: " + text);
   return size;
 }
-if (
-  !GlobalFonts.register(
-    Buffer.from(
-      await woff.decompress(readFileSync("DepartureMono-Regular.woff2")),
-    ),
-    "Departure",
-  )
-)
-  throw Error("font");
-const mark = new Path2D(
-  readFileSync("K.svg", "utf8")
-    .split(' d="')[1]
-    .split('"')[0]
-    .trim()
-    .replace(/^M0 0 H1527 V1536 H0 Z/, ""),
-);
 const canvas = createCanvas(1920, 1080),
   c = canvas.getContext("2d");
 const ink = "#000",
@@ -80,33 +64,19 @@ function line(x, y, X, Y, col = ink, w = 2) {
   c.lineWidth = w;
   c.stroke();
 }
-function type(str, x, y, s, col = ink, b = 0, align = "left") {
-  c.font = s + "px Departure";
+function type(str, x, y, s, col = ink, align = "left") {
+  c.font = s + "px 'Departure Mono'";
   c.textAlign = align;
   c.fillStyle = col;
   c.textBaseline = "middle";
-  if (b) {
-    c.strokeStyle = col;
-    c.lineWidth = b;
-    c.lineJoin = "round";
-    c.strokeText(str, x, y);
-  }
   c.fillText(str, x, y);
   return c.measureText(str).width;
 }
-function icon(x, y, w, col) {
-  c.save();
-  c.translate(x, y);
-  c.scale(w / 1527, w / 1536);
-  c.fillStyle = col;
-  c.fill(mark, "evenodd");
-  c.restore();
-}
 function badge(str, x, y, s = 35) {
-  c.font = s + "px Departure";
+  c.font = s + "px 'Departure Mono'";
   let width = c.measureText(str).width;
   rect(x, y - s * 0.75, width + 32, s * 1.5, ink);
-  type(str, x + 16, y, s, paper, 1);
+  type(str, x + 16, y, s, paper);
 }
 
 // Bucket the print by a seeded, irregular diagonal front. Reveal each dot
@@ -156,8 +126,8 @@ function draw(t) {
   rect(0, 0, 1920, 1080, paper);
   const scene = starts.findLastIndex((v) => v <= t),
     q = t - starts[scene];
-  icon(78, 52, 58, ink);
-  type("KUJO", 151, 83, 36, ink, 1.5);
+  logo(c, 78, 52, 58);
+  type("KUJO", 151, 83, 36, ink);
   const chapter = story.chapters?.[scene - 2];
   const section =
     scene === 0
@@ -178,9 +148,9 @@ function draw(t) {
     let n = Math.floor(
       ((first.length + lead.length + last.length + 2) * t) / 2.4,
     );
-    let w = type(first.slice(0, n), 100, 406, size, ink, 3);
+    let w = type(first.slice(0, n), 100, 406, size, ink);
     n -= first.length + 2;
-    let z = type(lead.slice(0, Math.max(0, n)), 100, 552, size, ink, 3);
+    let z = type(lead.slice(0, Math.max(0, n)), 100, 552, size, ink);
     if (n > lead.length)
       badge(last.slice(0, n - lead.length), 100 + z, 552, size);
     else rect(110 + (n < 0 ? w : z), n < 0 ? 353 : 499, 36, 100, ink);
@@ -204,7 +174,7 @@ function draw(t) {
     const copy = intro ? story.intro : story.action;
     badge(label, 98, 254, fit(label, 830, 35));
     const size = fit(story.tool, 855, 346);
-    type(story.tool, 78, 502, size, ink, size * 0.045);
+    type(story.tool, 78, 502, size, ink);
     type(copy, 100, 718, fit(copy, 875, 44));
     if (intro) type(story.detail, 100, 844, fit(story.detail, 870, 31));
     else badge(story.url, 100, 853, fit(story.url, 835, 54));
@@ -212,7 +182,7 @@ function draw(t) {
   } else if (chapter) {
     const { title, bars, lines, note } = chapter;
     const progress = q / (starts[scene + 1] - starts[scene]);
-    type(title, 96, 248 + 55 * (1 - ease(q * 2)), fit(title, 1700, 84), ink, 2);
+    type(title, 96, 248 + 55 * (1 - ease(q * 2)), fit(title, 1700, 84), ink);
     line(96, 334, 1824, 334);
     if (chapter.focus) {
       const size = fit(chapter.focus, 815, 220);
@@ -222,7 +192,6 @@ function draw(t) {
         555 + 80 * (1 - ease(q)),
         size,
         ink,
-        size * 0.045,
       );
       lines.forEach((row, j) => {
         const n = Math.ceil(row.length * ease(q - 0.25 - j * 0.4));
@@ -245,7 +214,7 @@ function draw(t) {
           42,
           ink,
         );
-        type(value, 1820, y, fit(value, 254, 42), ink, 1, "right");
+        type(value, 1820, y, fit(value, 254, 42), ink, "right");
       });
     } else {
       const step = lines.length;
@@ -296,15 +265,14 @@ function draw(t) {
       520 + 90 * (1 - ease(q * 3)),
       size,
       ink,
-      size * 0.04,
     );
-    type(unit, 115 + w, 570, fit(unit, 280, 98), ink, 3);
+    type(unit, 115 + w, 570, fit(unit, 280, 98), ink);
     type(caption, 98, 746, fit(caption, 1090, 53));
     type(scope, 100, 850, fit(scope, 1090, 32));
     grid(q, 1322, 313, 57, 64 * ease(q));
     rect(1296, 490, 505, 103, paper);
     const resultSize = fit(result, 410, 48);
-    type(result, 1546, 542, resultSize, ink, 1, "center");
+    type(result, 1546, 542, resultSize, ink, "center");
   }
   for (let cut of cuts) {
     for (let j = 0; j < 13; j++) {

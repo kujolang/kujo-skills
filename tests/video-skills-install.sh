@@ -29,6 +29,20 @@ node "$profile/kujo-video-styles/scripts/test_motion.cjs"
 cp -R "$root/skills/kujo-grid-rush" "$profile/"
 (cd "$profile/kujo-grid-rush/assets" && node verify-find.mjs && node "$root/tests/grid-rush.mjs" && node --check film.mjs && bash -n render.sh && test -s score.flac)
 preset="$profile/kujo-video-styles/assets/dither-proof"
+grid="$profile/kujo-grid-rush/assets"
+vendor="$profile/kujo-release-video/assets/project/assets"
+cmp "$grid/brand.mjs" "$preset/brand.mjs"
+for dir in "$grid" "$preset"; do
+  cmp "$vendor/kujo-logomark.svg" "$dir/K.svg"
+  cmp "$vendor/fonts/DepartureMono-Regular.woff2" "$dir/DepartureMono-Regular.woff2"
+  node --check "$dir/brand.mjs"
+  grep -Fq 'import { logo } from "./brand.mjs"' "$dir/film.mjs"
+  grep -Fq 'Departure Mono' "$dir/film.mjs"
+  if grep -Eq 'strokeText|K[.]svg' "$dir/film.mjs"; then
+    echo "Use the shared full SVG renderer and regular type in $dir" >&2
+    exit 1
+  fi
+done
 for file in K.svg DepartureMono-Regular.woff2 DepartureMono-LICENSE.txt hero.webp score.flac launch.flac action.flac timeline.mjs brief.mjs story.json package.json package-lock.json render.sh film.mjs narrate.mjs voice.example.json; do
   test -s "$preset/$file"
 done
