@@ -27,9 +27,10 @@ print(f"Imported executable/assets integrity passed: {checked} files")
 (cd "$profile" && python3 -B -m unittest discover -s kujo-video-styles/scripts -p 'test_*.py')
 node "$profile/kujo-video-styles/scripts/test_motion.cjs"
 preset="$profile/kujo-video-styles/assets/dither-proof"
-for file in K.svg DepartureMono-Regular.woff2 DepartureMono-LICENSE.txt hero.webp score.flac story.json package.json package-lock.json render.sh film.mjs; do
+for file in K.svg DepartureMono-Regular.woff2 DepartureMono-LICENSE.txt hero.webp score.flac launch.flac action.flac timeline.mjs brief.mjs story.json package.json package-lock.json render.sh film.mjs; do
   test -s "$preset/$file"
 done
 node --check "$preset/film.mjs"
+(cd "$preset" && node brief.mjs >/dev/null && node "$root/tests/dither-timeline.mjs")
 bash -n "$preset/render.sh"
 printf 'Video skills temporary-profile installation and production contracts passed\n'

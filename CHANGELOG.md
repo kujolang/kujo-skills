@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Route Dither Proof scores by story type and support chapter-based article films, measured charts and timed music briefs.
+
 - Add the monochrome dither-proof preset to `kujo-video-styles` with editable tool stories and an orchestral cue.
 
 ## 0.7.1 - 2026-10-22
