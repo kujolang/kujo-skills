@@ -82,7 +82,7 @@ See [examples](examples/README.md) for installation bundles and routing prompts.
 
 ## Release and support status
 
-This repository is the MIT-licensed `0.7.1` technical preview of the Kujo skills pack. Kujo `v1.9.0` is the current stable language/runtime baseline; individual skills preserve explicit preview or experimental boundaries for narrower APIs and toolchains.
+This repository is the MIT-licensed `0.7.1` technical preview of the Kujo skills pack. Kujo [v1.11.0](https://github.com/kujolang/kujo/releases/tag/v1.11.0) is the current stable runtime. Individual skills preserve explicit preview or experimental boundaries for narrower APIs and toolchains.
 
 The `0.7.1` maintenance release refreshes runtime, MCP, Workcell and SiteKit
 guidance and requires patched Node versions. It preserves the 136-skill inventory
