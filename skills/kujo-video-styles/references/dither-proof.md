@@ -49,6 +49,18 @@ Include each exact source string in the top-level sources list. Use one to four 
 
 Run `node brief.mjs` to see timing, track name and score request. For features, use $generate-audio with the score request or an approved matching track. The brief suggests energy by scene type. Override energy with musical directions for each narrative turn. Avoid sending source text or private project details to the music provider. For scores longer than 180 seconds, divide at section boundaries and follow the audio skill's continuation guidance. Master the assembled cue at the requested length, save the WAV as timing.track and review the mix. The renderer checks the duration and never silently repeats a short cue. Rebuild the score if edit timing changes.
 
+## Voice and copy
+
+Write a clean marketing transcript alongside the story for each film. Default to an energetic, conversational read for Millennial and Gen X developers. Talk to one experienced colleague. Lead with the decision or everyday frustration, show the evidence, give the catch a beat, and land on one thing to try. Use dry humor when earned. Skip generational labels, forced nostalgia, slang, corporate filler and hype. Explain why the picture matters instead of reading the chart. Preserve test conditions, experimental status and tradeoffs. Keep slide counts, timers and progress rulers off screen.
+
+Copy [voice.example.json](../assets/dither-proof/voice.example.json) to voice.json in the production copy. Rewrite every cue against the actual story. Use absolute seconds from `node brief.mjs`, typically two spoken words per second with room between thoughts. Leave a musical opening or reveal, let the track breathe after an important line and reserve the last beat for the logo. `text` is the clean transcript. Optional `spoken` handles pronunciation, numbers and subtle delivery tags without polluting captions. Audition product names and acronyms.
+
+- Default to ElevenLabs stock Brian and `eleven_v4`. Override `voice_id`, `model_id` and provider `settings` in voice.json. Use the [voice catalog](voices.json) for alternative IDs. Check availability and rights for the intended use. Do not silently substitute another voice or model.
+- `bed_db` sets music level between lines. `duck_db` is the additional reduction under speech. `attack_ms` and `release_ms` govern the lead-in and recovery. Start at −4 dB, 13 dB, 240 ms and 700 ms. Let quieter passages stay quiet. Leave space between lines for the score to rise.
+- Run `node narrate.mjs --plan` to validate the script, write transcript.txt and check uncached characters offline. For instrumental delivery move voice.json to script.json after planning. Preserve the transcript.
+- Only with authorized synthesis, run `node narrate.mjs --allow-tts --audition` for the first cue, listen to audition.wav, then `node narrate.mjs --allow-tts`. This sends spoken lines to ElevenLabs and consumes credits. Use ELEVENLABS_API_KEY or the macOS Keychain service kujo-videoops-elevenlabs, account videoops. The 192 kbps MP3 option requires a compatible plan. Keep credentials and raw takes out of commits.
+- `bash render.sh` works offline with cached takes. Changes to timing or music reuse audio. Rewrite overlong lines and regenerate only changed takes. Review voice.wav, mix.wav, transcript.txt and captions.srt with the export. Check the ducking on headphones and at low volume. Deliver the film, transcript and sidecar captions. Keep the instrumental cut when revising an existing film.
+
 ## Render and review
 
 ```bash

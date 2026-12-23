@@ -14,4 +14,10 @@ case "$track" in
   action.flac) mix="volume=-1dB,afade=t=out:st=25:d=0.5";;
   *) mix="aresample=48000,afade=t=out:st=$((seconds-1)):d=1";;
 esac
+if [[ -f voice.json ]]; then
+  ffmpeg -loglevel error -y -i "$track" -af "$mix" -ar 48000 -c:a pcm_s24le bed.wav
+  node narrate.mjs --mix
+  track=mix.wav
+  mix=anull
+fi
 node film.mjs | ffmpeg -loglevel error -n -f rawvideo -pix_fmt rgba -s 1920x1080 -r "$fps" -i - -i "$track" -af "$mix" -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart film.mp4

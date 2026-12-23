@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add optional Eleven v4 voiceovers, timed music ducking, clean transcripts and captions to Dither Proof. Remove the slide counter and time ruler.
+
 - Route Dither Proof scores by story type and support chapter-based article films, measured charts and timed music briefs.
 
 - Add the monochrome dither-proof preset to `kujo-video-styles` with editable tool stories and an orchestral cue.

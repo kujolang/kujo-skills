@@ -5,7 +5,7 @@ description: Create Kujo ecosystem videos with the monochrome dither-proof prese
 
 # Kujo video styles
 
-For `dither-proof`, a monochrome article adaptation, the Kujo benchmark film look, or a dither release video, follow [Dither proof](references/dither-proof.md) directly. This standalone preset has its own renderer, variable chapters and selectable instrumental scores. The HyperFrames routes and narrator settings below apply to the other styles.
+For `dither-proof`, a monochrome article adaptation, the Kujo benchmark film look, or a dither release video, follow [Dither proof](references/dither-proof.md) directly. This standalone preset has its own renderer, variable chapters and selectable scores and optional ElevenLabs v4 narration. The HyperFrames routes and narrator settings below apply to the other styles.
 
 Apply a Kujo storytelling layer to the native HyperFrames workflow. For the fixed 15-second `trust-at-speed` production with cached ElevenLabs narration and original music, use `$kujo-release-video`; its validator and timing remain unchanged. Use this skill for the ten styles below, other durations, and vertical/square output.
 
