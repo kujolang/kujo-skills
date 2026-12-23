@@ -5,6 +5,8 @@ description: Create Kujo ecosystem videos with the monochrome dither-proof prese
 
 # Kujo video styles
 
+For Kujo branding use the complete [site SVG](https://kujolang.ai/assets/images/kujo-logomark.svg) on white, with its square, transparent K and original proportions intact. Add a thin white margin on dark backgrounds. Never extract paths, invert, crop, redraw or generate the mark. Set all authored text, including captions and code, in [Departure Mono Regular](https://kujolang.ai/assets/sitekit/fonts/DepartureMono-Regular.woff2) at weight 400 without synthetic strokes. Preserve original product captures. Check a rendered logo frame and confirm the font loaded before delivery.
+
 For `dither-proof`, a monochrome article adaptation, the Kujo benchmark film look, or a dither release video, follow [Dither proof](references/dither-proof.md) directly. This standalone preset has its own renderer, variable chapters and selectable scores and optional ElevenLabs v4 narration. The HyperFrames routes and narrator settings below apply to the other styles.
 
 Apply a Kujo storytelling layer to the native HyperFrames workflow. For the fixed 15-second `trust-at-speed` production with cached ElevenLabs narration and original music, use `$kujo-release-video`; its validator and timing remain unchanged. Use this skill for the ten styles below, other durations, and vertical/square output.

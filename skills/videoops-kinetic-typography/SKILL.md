@@ -5,6 +5,8 @@ description: "Use when implementing readable motion typography in HyperFrames."
 
 # VideoOps kinetic typography
 
+For Kujo branding use the complete [site SVG](https://kujolang.ai/assets/images/kujo-logomark.svg) on white, with its square, transparent K and original proportions intact. Add a thin white margin on dark backgrounds. Never extract paths, invert, crop, redraw or generate the mark. Set all authored text, including captions and code, in [Departure Mono Regular](https://kujolang.ai/assets/sitekit/fonts/DepartureMono-Regular.woff2) at weight 400 without synthetic strokes. Preserve original product captures. Check a rendered logo frame and confirm the font loaded before delivery.
+
 ## Purpose
 
 Use this skill for implementing readable motion typography in HyperFrames. Primary sources are typography standard, shot list, platform size, and approved font references.

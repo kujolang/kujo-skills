@@ -5,6 +5,8 @@ description: Make a fast 30-second Kujo film where one item becomes a wall of mo
 
 # Kujo Grid Rush
 
+For Kujo branding use the complete [site SVG](https://kujolang.ai/assets/images/kujo-logomark.svg) on white, with its square, transparent K and original proportions intact. Add a thin white margin on dark backgrounds. Never extract paths, invert, crop, redraw or generate the mark. Set all authored text, including captions and code, in [Departure Mono Regular](https://kujolang.ai/assets/sitekit/fonts/DepartureMono-Regular.woff2) at weight 400 without synthetic strokes. Preserve original product captures. Check a rendered logo frame and confirm the font loaded before delivery.
+
 Start with one object, show the complete population, then follow one tile into its evidence. The rhythm comes from changes of scale and the moment hundreds of moving items snap into place. Keep it black and white with Departure Mono, the Kujo SVG K and a moving dither field. Leave out timers, slide numbers, rulers and color accents.
 
 Example request — “Use $kujo-grid-rush for the latest Kennel registry snapshot. Give each package one tile, group by a verified property and show one package in detail.”

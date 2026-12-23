@@ -5,6 +5,8 @@ description: Create source-grounded Kujo ecosystem release videos in the monochr
 
 # Kujo release video
 
+For Kujo branding use the complete [site SVG](https://kujolang.ai/assets/images/kujo-logomark.svg) on white, with its square, transparent K and original proportions intact. Add a thin white margin on dark backgrounds. Never extract paths, invert, crop, redraw or generate the mark. Set all authored text, including captions and code, in [Departure Mono Regular](https://kujolang.ai/assets/sitekit/fonts/DepartureMono-Regular.woff2) at weight 400 without synthetic strokes. Preserve original product captures. Check a rendered logo frame and confirm the font loaded before delivery.
+
 Turn supplied release information into a finished film, retaining the visual and audio language of the Kujo `trust-at-speed` reference. Change the story to fit the release: do not reuse the theme-toggle example, generic agent-loop claims, or old narration as a new announcement.
 
 ## Other video styles
