@@ -167,33 +167,7 @@ function draw(t) {
         : scene === last
           ? "SOURCE"
           : (chapter?.section ?? (scene === 2 ? "WORKFLOW" : "PROOF"));
-  type(section, 335, 83, 24, ink);
-  const pad = (n) => String(n).padStart(2, "0");
-  type(
-    pad(scene + 1) + " / " + pad(starts.length),
-    1830,
-    83,
-    26,
-    ink,
-    0,
-    "right",
-  );
-  line(96, 985, 1510, 985);
-  line(96, 985, 96 + (t * 1414) / seconds, 985, ink, 8);
-  for (let k = 0; k < 52; k++) rect(96 + (k * 1414) / 51, 977, 2, 16, ink);
-  type(
-    pad(Math.floor(t / 60)) +
-      ":" +
-      pad(Math.floor(t) % 60) +
-      ":" +
-      pad(Math.round(t * fps) % fps),
-    1830,
-    985,
-    25,
-    ink,
-    0,
-    "right",
-  );
+  type(section.replace(/^\d+\s*\/\s*/, ""), 335, 83, 24, ink);
   if (!scene) {
     const [first, lead, last] = story.hook;
     const size = fit(
@@ -280,7 +254,7 @@ function draw(t) {
         const y = 405 + j * 100;
         if (phase < 0) continue;
         const size = fit(lines[j], 1390, 54);
-        type(pad(j + 1), 108, y, 32);
+        rect(110, y - 3, 58, 6, ink);
         type(
           lines[j].slice(0, Math.ceil(lines[j].length * ease(phase * 1.35))),
           250,
