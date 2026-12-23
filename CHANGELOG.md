@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the monochrome dither-proof preset to `kujo-video-styles` with editable tool stories and an orchestral cue.
+
 ## 0.7.1 - 2026-10-22
 
 - Refresh runtime hardening, MCP, Workcell, VersionSeal and SiteKit guidance.

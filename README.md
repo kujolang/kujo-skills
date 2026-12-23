@@ -61,6 +61,7 @@ Start with the [skill catalog](SKILLS_INDEX.md). Common entry points include:
 | Normalize search/analytics/provider evidence | `kujo-searchbridge-workflows` |
 | Build deterministic content relationships | `kujo-contentgraph-workflows` |
 | Make the fixed trust-at-speed release film | `kujo-release-video` |
+| Make a monochrome benchmark or tool film with orchestral music | `kujo-video-styles` in [dither-proof mode](skills/kujo-video-styles/references/dither-proof.md) |
 | Choose one of ten video styles and its narrator | `kujo-video-styles` |
 | Produce a complete video through the VideoOps team | `kujo-videoops-workflows` |
 | Execute authorized speech, sound effects, music or local import | `videoops-media-provider-execution` |

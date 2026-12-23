@@ -1,9 +1,11 @@
 ---
 name: kujo-video-styles
-description: Create Kujo launch and release videos in ten reusable styles, from kinetic drops and polished micro interactions to changelog films, product proof reels, PR explainers, integrations and cinematic launches. Use to choose a style or automate a family of HyperFrames videos from source evidence.
+description: Create Kujo ecosystem videos with the monochrome dither-proof preset or ten HyperFrames styles, from kinetic drops and polished micro interactions to changelog films, product proof reels, PR explainers, integrations and cinematic launches. Use to choose a style or automate a family of HyperFrames videos from source evidence.
 ---
 
 # Kujo video styles
+
+For `dither-proof`, the Kujo benchmark film look, or a monochrome dither tool video, follow [Dither proof](references/dither-proof.md) directly. This standalone preset has its own renderer and instrumental soundtrack. The HyperFrames routes and narrator settings below apply to the other styles.
 
 Apply a Kujo storytelling layer to the native HyperFrames workflow. For the fixed 15-second `trust-at-speed` production with cached ElevenLabs narration and original music, use `$kujo-release-video`; its validator and timing remain unchanged. Use this skill for the ten styles below, other durations, and vertical/square output.
 
