@@ -2,6 +2,7 @@ import { loadImage, createCanvas, GlobalFonts, Path2D } from "@napi-rs/canvas";
 import { readFileSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
 import woff from "wawoff2";
+import { plan } from "./timeline.mjs";
 const story = JSON.parse(readFileSync("story.json", "utf8"));
 function check(value) {
   if (Array.isArray(value)) {
@@ -12,17 +13,30 @@ function check(value) {
   if (typeof value !== "string" || !value.trim())
     throw Error("Missing story copy");
 }
-for (const key of "tool category hook intro detail demo steps proof closing action url sources".split(
+for (const key of "tool category hook intro detail closing action url sources".split(
   " ",
 ))
   check(story[key]);
 if (
+  !Array.isArray(story.hook) ||
   story.hook.length !== 3 ||
-  story.proof.length !== 4 ||
-  story.proof.some((row) => row.length !== 6) ||
-  story.steps.length > 6
+  !Array.isArray(story.sources)
 )
-  throw Error("Expected 3 hook parts, 1–6 steps and four 6-field proofs");
+  throw Error("Expected a three-part hook and sources");
+const timeline = plan(story);
+const { starts, seconds, fps, frames, cuts } = timeline;
+const last = starts.length - 1;
+if (!story.chapters) {
+  for (const key of ["demo", "steps", "proof"]) check(story[key]);
+  if (
+    !Array.isArray(story.proof) ||
+    story.proof.length !== 4 ||
+    story.proof.some((row) => !Array.isArray(row) || row.length !== 6) ||
+    !Array.isArray(story.steps) ||
+    story.steps.length > 6
+  )
+    throw Error("Expected 1–6 steps and four 6-field proofs");
+}
 function fit(text, width, max) {
   c.font = max + "px Departure";
   const size = Math.min(
@@ -140,32 +154,39 @@ function grid(t, x, y, size, count) {
 }
 function draw(t) {
   rect(0, 0, 1920, 1080, paper);
-  let scene = [3.5, 7.5, 13.5, 15.5, 17.5, 19.5, 21.5].filter(
-    (v) => v <= t,
-  ).length;
-  let q = t - [0, 3.5, 7.5, 13.5, 15.5, 17.5, 19.5, 21.5][scene];
+  const scene = starts.findLastIndex((v) => v <= t),
+    q = t - starts[scene];
   icon(78, 52, 58, ink);
   type("KUJO", 151, 83, 36, ink, 1.5);
-  const section = [
-    "QUESTION",
-    story.tool,
-    "WORKFLOW",
-    "PROOF",
-    "PROOF",
-    "PROOF",
-    "PROOF",
-    "SOURCE",
-  ][scene];
+  const chapter = story.chapters?.[scene - 2];
+  const section =
+    scene === 0
+      ? "QUESTION"
+      : scene === 1
+        ? story.tool
+        : scene === last
+          ? "SOURCE"
+          : (chapter?.section ?? (scene === 2 ? "WORKFLOW" : "PROOF"));
   type(section, 335, 83, 24, ink);
-  type("0" + (scene + 1) + " / 08", 1830, 83, 26, ink, 0, "right");
+  const pad = (n) => String(n).padStart(2, "0");
+  type(
+    pad(scene + 1) + " / " + pad(starts.length),
+    1830,
+    83,
+    26,
+    ink,
+    0,
+    "right",
+  );
   line(96, 985, 1510, 985);
-  line(96, 985, 96 + (t * 1414) / 25.5, 985, ink, 8);
+  line(96, 985, 96 + (t * 1414) / seconds, 985, ink, 8);
   for (let k = 0; k < 52; k++) rect(96 + (k * 1414) / 51, 977, 2, 16, ink);
   type(
-    "00:" +
-      new Date(t * 1000).toISOString().slice(17, 19) +
+    pad(Math.floor(t / 60)) +
       ":" +
-      String(Math.round(t * 60) % 60).padStart(2, "0"),
+      pad(Math.floor(t) % 60) +
+      ":" +
+      pad(Math.round(t * fps) % fps),
     1830,
     985,
     25,
@@ -200,8 +221,8 @@ function draw(t) {
           rect(100 + x, Math.round(y), 3, 2, ink);
       }
     }
-  } else if (scene === 1 || scene === 7) {
-    boards(q);
+  } else if (scene === 1 || scene === last) {
+    boards((q * 4) / ((starts[scene + 1] ?? seconds) - starts[scene]));
     c.save();
     c.translate(-130 * (1 - ease(q * 3)), 0);
     const intro = scene === 1;
@@ -214,6 +235,63 @@ function draw(t) {
     if (intro) type(story.detail, 100, 844, fit(story.detail, 870, 31));
     else badge(story.url, 100, 853, fit(story.url, 835, 54));
     c.restore();
+  } else if (chapter) {
+    const { title, bars, lines, note } = chapter;
+    const progress = q / (starts[scene + 1] - starts[scene]);
+    type(title, 96, 248 + 55 * (1 - ease(q * 2)), fit(title, 1700, 84), ink, 2);
+    line(96, 334, 1824, 334);
+    if (chapter.focus) {
+      const size = fit(chapter.focus, 815, 220);
+      type(
+        chapter.focus,
+        88,
+        555 + 80 * (1 - ease(q)),
+        size,
+        ink,
+        size * 0.045,
+      );
+      lines.forEach((row, j) => {
+        const n = Math.ceil(row.length * ease(q - 0.25 - j * 0.4));
+        type(row.slice(0, n), 975, 460 + j * 88, fit(row, 835, 43));
+      });
+      for (let j = 0; j < 140; j++) {
+        const h = 10 + Math.pow(Math.sin(j * 0.034 + q), 2) * 68;
+        for (let k = 0; k < h; k += 6) rect(100 + j * 6, 770 - k, 4, 4, ink);
+      }
+    } else if (bars) {
+      const max = Math.max(...bars.map((r) => Number(r[1])));
+      bars.forEach(([label, value], j) => {
+        let y = 416 + j * (400 / bars.length);
+        type(label, 100, y, fit(label, 425, 40));
+        outline(560, y - 21, 976, 42);
+        rect(
+          560,
+          y - 21,
+          ((976 * Number(value)) / max) * ease(q - j * 0.18),
+          42,
+          ink,
+        );
+        type(value, 1820, y, fit(value, 254, 42), ink, 1, "right");
+      });
+    } else {
+      const step = lines.length;
+      for (let j = 0; j < step; j++) {
+        const phase = q - 0.18 - j * 0.48;
+        const y = 405 + j * 100;
+        if (phase < 0) continue;
+        const size = fit(lines[j], 1390, 54);
+        type(pad(j + 1), 108, y, 32);
+        type(
+          lines[j].slice(0, Math.ceil(lines[j].length * ease(phase * 1.35))),
+          250,
+          y,
+          size,
+        );
+      }
+      for (let j = 0; j < step; j++)
+        rect(1710, 378 + j * 100, 55, 55 * clamp(progress * step - j), ink);
+    }
+    badge(note, 96, 866, fit(note, 1650, 37));
   } else if (scene === 2) {
     type(story.demo, 95, 218, fit(story.demo, 1700, 54));
     line(96, 294, 1824, 294);
@@ -254,7 +332,7 @@ function draw(t) {
     const resultSize = fit(result, 410, 48);
     type(result, 1546, 542, resultSize, ink, 1, "center");
   }
-  for (let cut of [3.5, 7.5, 13.5, 21.5]) {
+  for (let cut of cuts) {
     for (let j = 0; j < 13; j++) {
       let p = (t - cut) * 3.5 + 0.5 - 0.045 * Math.sin(j * 3);
       if (p > 0 && p < 1)
@@ -269,13 +347,13 @@ function draw(t) {
   }
 }
 if (process.argv[2] === "preview") {
-  for (let i = 0; i < 8; i++) {
-    draw([2.8, 5, 12, 14.6, 16.7, 18.9, 20.8, 24][i]);
+  for (let i = 0; i < starts.length; i++) {
+    draw(starts[i] + ((starts[i + 1] ?? seconds) - starts[i]) * 0.8);
     writeFileSync("frame" + i + ".png", canvas.toBuffer("image/png"));
   }
 } else
-  for (let i = 0; i < 1530; i++) {
-    draw(i / 60);
+  for (let i = 0; i < frames; i++) {
+    draw(i / fps);
     if (!process.stdout.write(Buffer.from(canvas.data())))
       await once(process.stdout, "drain");
   }

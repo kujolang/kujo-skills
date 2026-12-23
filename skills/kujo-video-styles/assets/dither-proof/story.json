@@ -1,4 +1,6 @@
 {
+  "kind": "benchmark",
+  "music": "auto",
   "tool": "KUJO",
   "category": "PROGRAMMING LANGUAGE",
   "hook": ["64 NESTED IMPORTS.", "WHAT DOES ", "STARTUP COST?"],
