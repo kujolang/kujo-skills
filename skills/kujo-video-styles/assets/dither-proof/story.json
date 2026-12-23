@@ -1,0 +1,23 @@
+{
+  "tool": "KUJO",
+  "category": "PROGRAMMING LANGUAGE",
+  "hook": ["64 NESTED IMPORTS.", "WHAT DOES ", "STARTUP COST?"],
+  "intro": "Local automation. AI workflows.",
+  "detail": "RUST RUNTIME   /   BYTECODE VM",
+  "demo": "Nested module loader",
+  "steps": ["from src.core.mod_000 import value_000", "from src.core.mod_001 import value_001", "...", "from src.core.mod_063 import value_063", "export ready := 1"],
+  "proof": [
+    ["BEFORE", "350.61", "ms", "Median startup · 64 imports", "21 MAY 2026   /   BASELINE", "Cold loader"],
+    ["AFTER", "40.763", "ms", "Median startup · 64 imports", "22 MAY 2026   /   88.37% LESS TIME", "Cold loader"],
+    ["CACHE TEST", "35.467", "ms", "Median startup · 64 imports", "22 MAY 2026   /   SEPARATE RUN", "Cold loader"],
+    ["WARM CACHE", "251.22", "µs", "Median lookup of ready", "22 MAY 2026   /   PRELOADED MODULE", "ready = 1"]
+  ],
+  "closing": "OPEN SOURCE",
+  "action": "Build local-first AI tools.",
+  "url": "kujolang.ai",
+  "sources": [
+    "https://github.com/kujolang/kujo/blob/d489587b/benches/v1_perf_benchmarks.rs",
+    "https://github.com/kujolang/kujo/blob/d489587b/docs/generated/VM_IMPORT_HEAVY_PERF_COMPARISON.md",
+    "https://github.com/kujolang/kujo/blob/d489587b/docs/generated/VM_IMPORT_HEAVY_CACHE_LOOKUP.md"
+  ]
+}
