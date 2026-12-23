@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `kujo-grid-rush`, a standalone monochrome 30-second video preset for measured groups of items.
+
 - Add optional Eleven v4 voiceovers, timed music ducking, clean transcripts and captions to Dither Proof. Remove the slide counter and time ruler.
 
 - Route Dither Proof scores by story type and support chapter-based article films, measured charts and timed music briefs.

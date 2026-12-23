@@ -26,6 +26,8 @@ print(f"Imported executable/assets integrity passed: {checked} files")
 (cd "$profile" && python3 -B -m unittest discover -s kujo-release-video/scripts -p 'test_*.py')
 (cd "$profile" && python3 -B -m unittest discover -s kujo-video-styles/scripts -p 'test_*.py')
 node "$profile/kujo-video-styles/scripts/test_motion.cjs"
+cp -R "$root/skills/kujo-grid-rush" "$profile/"
+(cd "$profile/kujo-grid-rush/assets" && node verify-find.mjs && node "$root/tests/grid-rush.mjs" && node --check film.mjs && bash -n render.sh && test -s score.flac)
 preset="$profile/kujo-video-styles/assets/dither-proof"
 for file in K.svg DepartureMono-Regular.woff2 DepartureMono-LICENSE.txt hero.webp score.flac launch.flac action.flac timeline.mjs brief.mjs story.json package.json package-lock.json render.sh film.mjs narrate.mjs voice.example.json; do
   test -s "$preset/$file"

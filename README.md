@@ -10,7 +10,7 @@ The catalog gives coding agents exact Kujo commands, safety boundaries, validati
 
 ## Why use this pack?
 
-- Route work to 136 focused skills, including the cross-cutting `kujo-way-development` baseline, 30 WebOps skills, the VideoOps team operator plus 36 production skills, two reusable video production presets, and 11 Publishing House tool, profile, quality, and lifecycle skills.
+- Route work to 137 focused skills, including the cross-cutting `kujo-way-development` baseline, 30 WebOps skills, the VideoOps team operator plus 36 production skills, three reusable video production presets, and 11 Publishing House tool, profile, quality, and lifecycle skills.
 - Keep VM-first execution, capability boundaries, and CLI contracts explicit.
 - Ground recommendations in Kujo repositories, tests, and operational docs.
 - Validate the complete catalog offline with one command.
@@ -61,6 +61,7 @@ Start with the [skill catalog](SKILLS_INDEX.md). Common entry points include:
 | Normalize search/analytics/provider evidence | `kujo-searchbridge-workflows` |
 | Build deterministic content relationships | `kujo-contentgraph-workflows` |
 | Make the fixed trust-at-speed release film | `kujo-release-video` |
+| Turn real results into a fast moving tile grid | [`kujo-grid-rush`](skills/kujo-grid-rush/SKILL.md) |
 | Make a monochrome release, demo or article film with selectable music | `kujo-video-styles` in [dither-proof mode](skills/kujo-video-styles/references/dither-proof.md) |
 | Choose one of ten video styles and its narrator | `kujo-video-styles` |
 | Produce a complete video through the VideoOps team | `kujo-videoops-workflows` |
@@ -91,7 +92,7 @@ and the technical-preview boundary.
 
 The preceding `0.7.0` release added two reusable video skills: the fixed trust-at-speed
 release preset and ten launch/video styles with per-style ElevenLabs narrator
-defaults and caller overrides. The 136-skill catalog includes isolated installation
+defaults and caller overrides. The 137-skill catalog includes isolated installation
 and compiler regression checks. VideoOps media guidance points to the canonical
 `kujo-agents/videoops/tools` runtime; HyperFrames retains composition and mixing
 ownership.

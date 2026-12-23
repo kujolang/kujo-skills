@@ -115,6 +115,7 @@ Use this map to sanity-check routing fixtures and natural-language trigger behav
 | Query theme | Expected skill(s) |
 |---|---|
 | Fixed 15-second monochrome trust-at-speed release film | `kujo-release-video` |
+| Fast tile grid, result sorting and a zoom into one measured case | `kujo-grid-rush` |
 | Ten video styles, automatic style selection, or per-style narrator overrides | `kujo-video-styles` |
 
 ## VideoOps routing

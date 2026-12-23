@@ -1783,6 +1783,10 @@
       "Generate a standalone sound effect"
     ]
   },
+  "kujo-grid-rush": {
+    "should_trigger": ["Make a Kujo Grid Rush film from the Find results", "Animate one box per test and regroup the boxes by outcome"],
+    "should_not_trigger": ["Write an article about test results", "Make a Dither Proof release explainer"]
+  },
   "kujo-video-styles": {
     "should_trigger": [
       "Use kujo-video-styles for a cinematic hero launch",
