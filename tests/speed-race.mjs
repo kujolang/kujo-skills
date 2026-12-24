@@ -25,3 +25,10 @@ for(const invalid of [-2,0,null,'2',Infinity]){
 assert.throws(()=>prepare({...input,rival:'Missing'}));
 assert.throws(()=>prepare({...input,focus:input.rival}));
 console.log('Speed race example, ratios, bounces, ties, losses and validation passed');
+
+import {createHash} from 'node:crypto';
+for(const [file,digest] of Object.entries({
+  'Blood.svg':'a05a842b6a0c830278b7b22ce3ddc8b0e8585d7e8087268d254b8beeb7cbfb15',
+  'Rust.svg':'6d6e0fd29e2015bec5ca9bdbdc11ede1e84fb792c560599b58e564346825a229',
+  'GNU.svg':'7c299c0c4ca04f9a53e62bee5e6a0dce3dba89ef44de605bf4e954d34de5ca10'
+}))assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),digest,file);

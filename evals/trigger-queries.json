@@ -1785,7 +1785,7 @@
   },
   "kujo-speed-race": {
     "should_trigger": [
-      "Make a Kujo speed video with a bouncing ball for each command",
+      "Make a Kujo speed video with a square logo for each command",
       "Race Kujo grep against published Blood bgrep with the new Linux results",
       "Use $kujo-speed-race to animate these benchmark medians"
     ],

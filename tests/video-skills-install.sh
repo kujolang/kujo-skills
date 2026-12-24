@@ -59,4 +59,4 @@ speed="$profile/kujo-speed-race/assets"
 for asset in K.svg brand.mjs DepartureMono-Regular.woff2 score.flac; do
   cmp "$grid/$asset" "$speed/$asset"
 done
-(cd "$speed" && node "$root/tests/speed-race.mjs" && node --check film.mjs && node --check import-blood.mjs && bash -n render.sh)
+(cd "$speed" && node "$root/tests/speed-race.mjs" && node --check film.mjs && node --check tiles.mjs && node --check import-blood.mjs && bash -n render.sh)

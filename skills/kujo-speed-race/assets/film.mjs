@@ -24,16 +24,13 @@ function brand(){
  text(s.release,133,73,37,395);
  text(s.platform+'  /  '+s.date,1034,73,26,503,G,'right');
 }
-function circle(x,y,r,fill,edge,weight=3){
- c.beginPath();c.arc(x,y,r,0,2*Math.PI);
- if(fill){c.fillStyle=fill;c.fill()}
- if(edge){c.lineWidth=weight;c.strokeStyle=edge;c.stroke()}
-}
+import {tiles} from './tiles.mjs';
+const tile=await tiles(s.races);
 function race(r,t){
  text(r.title,44,186,76,990);
  text(r.detail,48,269,34,985,G);
  const pitch=545/r.lanes.length;
- const radius=Math.min(42,pitch*.32),left=302+radius,right=797-radius;
+ const half=Math.min(51,Math.floor(pitch*.39)),left=302+half,right=797-half;
  const xAt=a=>left+(right-left)*position(a);
  box(44,330,992,3);
  r.lanes.forEach((l,i)=>{
@@ -48,18 +45,18 @@ function race(r,t){
   text('ms',1018,y+h*.23,26,185,fg,'right');
   const dist=distance(t,r.min,l.ms),x=xAt(dist);
   for(let u=left;u<=right;u+=12)box(u,y,3,3,'#bcbcbc');
-  for(const edge of [left-radius,right+radius]){
-    const pulse=clamp(1-(Math.abs(x-edge)-radius)/60);
+  for(const edge of [left-half,right+half]){
+    const pulse=clamp(1-(Math.abs(x-edge)-half)/60);
     box(edge-2,y-h*.37,4+3*pulse,h*.74,pulse>.7?B:'#acacac');
   }
   for(let j=5;j>0;j--){
     if(t<.019*j)continue;
     const trail=xAt(distance(t-.019*j,r.min,l.ms));
-    circle(trail,y,radius-j*1.8,null,['','#666','#888','#aaa','#ccc','#ddd'][j],2);
+    const size=half-j*1.8;
+    c.strokeStyle=['','#666','#888','#aaa','#ccc','#ddd'][j];
+    c.lineWidth=2;c.strokeRect(trail-size,y-size,size*2,size*2);
   }
-  circle(x,y,radius,focus?B:P,B,4);
-  if(focus)logo(c,x-radius*.59,y-radius*.59,radius*1.18,true);
-  else text(l.name[0],x,y+1,Math.round(radius*1.2),radius*1.7,B,'center');
+  tile(c,l.name,x,y,half*2);
  });
  box(44,876,992,3);
  text(r.method,540,918,30,978,G,'center');
