@@ -1783,6 +1783,18 @@
       "Generate a standalone sound effect"
     ]
   },
+  "kujo-speed-race": {
+    "should_trigger": [
+      "Make a Kujo speed video with a bouncing ball for each command",
+      "Race Kujo grep against published Blood bgrep with the new Linux results",
+      "Use $kujo-speed-race to animate these benchmark medians"
+    ],
+    "should_not_trigger": [
+      "Make a Grid Rush mosaic for all packages",
+      "Run a benchmark without a video",
+      "Create a release changelog film"
+    ]
+  },
   "kujo-grid-rush": {
     "should_trigger": ["Make a Kujo Grid Rush film from the Find results", "Animate one box per test and regroup the boxes by outcome"],
     "should_not_trigger": ["Write an article about test results", "Make a Dither Proof release explainer"]
