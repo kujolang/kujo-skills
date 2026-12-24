@@ -118,7 +118,7 @@ Use this index to route Kujo work to the narrowest skill that matches the reposi
 |---|---|---|
 | `kujo-release-video` | Produce the fixed 15-second trust-at-speed release film with cached narration and original sound. | Bundled input contract, pipeline, editable starter and tests |
 | `kujo-grid-rush` | One item becomes a fast grid of measured results and sorts into groups. | Standalone 30-second renderer, score and Find evidence |
-| `kujo-speed-race` | Compare measured tool speeds in moving lanes. | Square logo tiles, median times and full-suite results |
+| `kujo-speed-race` | Compare measured tool speeds in moving lanes. | Square logo tiles, median times and relative speeds |
 | `kujo-video-styles` | Render monochrome dither-proof films or select ten HyperFrames styles with per-style ElevenLabs defaults and caller overrides. | Bundled type contracts, voice catalog, motion library and JSON CLI |
 
 ## VideoOps skills

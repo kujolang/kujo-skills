@@ -5,9 +5,10 @@ import {resolve} from 'node:path';
 const {prepare,position,distance}=await import(pathToFileURL(resolve('model.mjs')));
 const input=JSON.parse(readFileSync('race.json'));
 const ready=prepare(input);
-assert.equal(ready.duration,30);
+assert.equal(ready.duration,22.5);
 assert.deepEqual(ready.races.map(r=>r.headline.split(' ')[0]),['2.86×','4.67×','1.43×']);
-assert.deepEqual(ready.summary.rows.map(x=>[x.wins,x.total]),[[75,78],[129,168],[60,78],[110,168]]);
+assert.equal(input.summary,undefined);
+assert.equal(prepare({...input,summary:{title:"Legacy recap"}}).duration,22.5);
 for(const t of [0.1,1,3,4,7.49]){
   assert.equal(distance(t,2,2),distance(t,2,4)*2);
   assert.ok(position(distance(t,2,2))>=0&&position(distance(t,2,2))<=1);

@@ -14,11 +14,6 @@ function text(v,x,y,size,max,k=B,align='left'){
   if(z<24)throw Error('Shorten label: '+v);
   c.font=z+"px 'Departure Mono'";c.textBaseline='middle';c.textAlign=align;c.fillStyle=k;c.fillText(v,x,y);
 }
-const dots=createCanvas(W,178),d=dots.getContext('2d');
-for(let x=0;x<W;x+=5)for(let y=0;y<178;y+=5){
- const a=90+46*Math.sin(x/124);
- if((x*71+y*31+x*y*17)%103 < 96*Math.exp(-(((y-a)/32)**2)))d.fillRect(x,y,4,4);
-}
 function brand(){
  logo(c,45,37,68);
  text(s.release,133,73,37,395);
@@ -64,25 +59,10 @@ function race(r,t){
  text(r.headline,540,1020,57,944,P,'center');
  text(s.subtitle,540,1127,32,1000,B,'center');
 }
-function recap(t){
- const a=s.summary;
- text(a.title,44,189,74,990);
- text(a.note,46,266,33,980,G);
- const pitch=540/a.rows.length;
- a.rows.forEach((r,i)=>{
-   const y=336+i*pitch,progress=1-(1-clamp((t-.12*i)/.75))**3;
-   text(r.label,46,y+28,39,645);
-   text(r.wins+' / '+r.total,1034,y+28,43,320,B,'right');
-   box(46,y+66,988,27,'#ddd');box(46,y+66,988*r.wins/r.total*progress,27);
- });
- c.drawImage(dots,0,861);
- box(0,1040,W,160);
- text(s.url,540,1117,67,965,P,'center');
-}
 function draw(t){
  box(0,0,W,H,P);brand();
  const i=Math.floor(t/beat),u=t%beat;
- if(i<s.races.length)race(s.races[i],u);else recap(u);
+ race(s.races[i],u);
  if(i>0&&u<.18)for(let j=0;j<72;j++){
    const a=u*7.5-j*.003;
    box(W*clamp(a),120+j*15,W*(1-clamp(a)),16);

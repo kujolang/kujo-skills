@@ -69,15 +69,6 @@ const data={
         assert.equal(million.results[k].samples.length,3);
         return Math.round(find(million,k)*1e9)/1e6;
       })}
-  ],
-  summary:{title:'Kujo wins vs Blood',note:'All comparisons   /   lower median wins',
-    rows:sets.flatMap(({passes,files},i)=>{
-      const build=i?'Blood 0.0.19':'Published';
-      const all=passes.flat();
-      return [
-        {label:build+'  /  grep',wins:all.filter(r=>search(r,'kujo_grep')<search(r,'bgrep')).length,total:all.length},
-        {label:build+'  /  find',wins:files.filter(r=>find(r,'kujo')<find(r,'bfd')).length,total:files.length}
-      ];
-    })}
+  ]
 };
 console.log(JSON.stringify(data,null,2));

@@ -25,15 +25,7 @@ export function prepare(s){
       ratio>1?ratio.toFixed(2)+'× as fast as '+s.rival:s.rival+' is '+(1/ratio).toFixed(2)+'× as fast';
     return {...r,min,digits,headline};
   });
-  if(s.summary){
-    words(s.summary.title,s.summary.note);
-    assert.ok(s.summary.rows.length>0&&s.summary.rows.length<=5);
-    for(const r of s.summary.rows){
-      words(r.label);
-      assert.ok(Number.isSafeInteger(r.wins)&&Number.isSafeInteger(r.total)&&r.total>0&&r.wins>=0&&r.wins<=r.total);
-    }
-  }
-  return {...s,races,duration:beat*(races.length+Number(!!s.summary))};
+  return {...s,races,duration:beat*races.length};
 }
 // Integrated common tempo. One unit travels the full lane once.
 export function distance(t,min,ms){
