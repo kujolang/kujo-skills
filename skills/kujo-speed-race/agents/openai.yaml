@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kujo Speed Race"
+  short_description: "Race benchmark tools with balls driven by measured times"
+  default_prompt: "Use $kujo-speed-race to compare the newest verified Kujo results with matching competitor runs and deliver a speed video."
