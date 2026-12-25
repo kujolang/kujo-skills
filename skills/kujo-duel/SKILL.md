@@ -9,7 +9,7 @@ Use a concrete question that two programs can settle. Let the viewer watch the s
 
 ## Run the example
 
-Copy the entire assets folder to a fresh production directory. Use Kujo, Node 26, npm and FFmpeg. The [Kujo program](assets/duel.kujo) runs two deterministic four-in-a-row strategies on 100 opening sequences with seats reversed. Compare its output with the supplied [log](assets/matches.json).
+Copy the entire assets folder to a fresh production directory. Use Kujo, Node 26, npm and FFmpeg. The [Kujo program](assets/duel.kujo) runs two deterministic four-in-a-row strategies on 1,000 opening sequences with seats reversed. Compare its output with the supplied [log](assets/matches.json).
 
 ```sh
 npm ci
@@ -21,11 +21,11 @@ node film.mjs --preview
 
 ## Change the contest
 
-- Edit the actual policy and opening generator in duel.kujo. Keep the same openings for both seats. Generate matches.json from the new run. Retain the exact source and log with the film. Do not choose a seed after seeing the winner.
+- Edit the actual policy and opening generator in duel.kujo. For the full-size example use 1,000 pairs. The renderer uses a 50 by 40 board wall and 80 by 25 tally for 2,000 games. Keep the same openings for both seats. Generate matches.json from the new run. Retain the exact source and log with the film. Do not choose a seed after seeing the winner.
 - In [story.json](assets/story.json) set names, two factor labels, their relative weights for each bot, tie-breaking or priority rule, title, source and destination. Check the weights against the code. The chart represents policy, never measured speed. The example uses 3 to 1 attack versus block and the reverse. An immediate win takes priority, then an immediate block.
-- The supplied replay expects 16–400 games in adjacent pairs. Each game contains first (1 or 2), moves (zero-based columns on a seven-column, six-row board) and winner (0 draw, 1 or 2). The first four drops form the opening. Run audit.mjs to reconstruct every board, detect illegal drops and early endings, verify winners, and check pair order and opening uniqueness.
+- The supplied replay expects 16–2,000 games in adjacent pairs. Each game contains first (1 or 2), moves (zero-based columns on a seven-column, six-row board) and winner (0 draw, 1 or 2). The first four drops form the opening. Run audit.mjs to reconstruct every board, detect illegal drops and early endings, verify winners, and check pair order and opening uniqueness.
 - For a different contest replace the simulator, rules check and boards drawing together. Preserve the matchup, fair setup, two close views, animated pullback, one mark per result, and score. Recheck every reported total. Identify draws. Never generalize one fixed sample into a ranking.
-- The format is 1080 × 1080 at 30 fps. Open on the names, show weights at 2s, play two games at 6s, pull back from 9.2s, tally at 13s and hold the result at 18–21.5s. Use the original site K with its white backing and the verified Departure Mono font. Solid, hollow and dash marks distinguish results without color. Preserve the monochrome dither. No timers or page numbers.
+- The format is 1080 × 1080 at 30 fps. Open on the game title with smaller bot names, show weights at 2.72s, play two games at 6s, pull back from 9.2s, tally at 13s and hold the result at 18–21.5s. Use the original site K with its white backing and the verified Departure Mono font. Solid, hollow and dash marks distinguish results without color. Preserve the monochrome dither. No timers or page numbers.
 - The [reference](https://x.com/farilyaz/status/2135832865787326742) informs pacing. No original footage, audio or game assets are bundled.
 
 ## Sound and export

@@ -58,7 +58,7 @@ func play(opening, first) {
 }
 mut games := []
 mut i := 0
-while i < 100 {
+while i < 1000 {
     let seed := (97 + 137 * i) % 2401
     games = push(games, play(seed,1))
     games = push(games, play(seed,2))

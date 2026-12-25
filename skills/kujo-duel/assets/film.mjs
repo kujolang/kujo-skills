@@ -34,16 +34,18 @@ for(let x=0;x<1180;x+=5)for(let y=0;y<200;y+=5){
  const h=(y-95-44*Math.sin(x/110))/36;
  if((x*13+y*27+x*y*37)%101<65*Math.exp(-h*h))ctx.fillRect(x,y,3,3);
 }
-function header(){
+function header(t){
  logo(c,51,45,52,true);type('KUJO',126,72,37,160,white,'left');
- type(s.title.toUpperCase(),1031,72,29,640,gray,'right');
+ type(t<2.72||t>=18? n.toLocaleString("en-US")+" GAMES":s.title.toUpperCase(),1031,72,29,640,gray,'right');
 }
 function matchup(t){
- const a=ease(t*3.4),offset=(1-a)*360;
- token(283-offset,389,72,1);token(797+offset,389,72,2);
- type(A,283-offset,547,139,426);type('vs',540,548,48,90,gray);
- type(B,797+offset,547,139,426,gray);
- type('Two bots. One Kujo program.',540,715,43,950);
+ const a=ease(t*3.4),offset=(1-a)*220;
+ const p=clamp(t*1.65);
+ for(let j=0;j<4;j++)token(423+78*j,310-95*(1-ease((p-j*.14)*1.7)),52,1);
+ type(s.title.toUpperCase(),540,477+offset,166,982);
+ token(304-offset,655,38,1);token(635+offset,655,38,2);
+ type(A,409-offset,655,51,166);type('vs',545,655,33,74,gray);
+ type(B,748+offset,655,51,166,gray);
 }
 function compare(t){
  type('Same rules.',48,225,85,960,white,'left');
@@ -59,23 +61,24 @@ function compare(t){
  type(s.rule,540,972,37,976,gray);
 }
 // The first paired opening stays at the optical center during the pullback.
-const cols=2*Math.ceil(Math.sqrt(n)/2),rows=Math.ceil(n/cols);
+const cols=n===2000?50:2*Math.ceil(Math.sqrt(n)/2),rows=Math.ceil(n/cols);
 const slots=Array.from({length:n},(_,i)=>{
  const row=Math.floor(i/cols),width=Math.min(cols,n-row*cols);
  return {x:i%cols-(width-1)/2,y:row-Math.floor((rows-1)/2)};
 }).sort((a,b)=>a.x*a.x+a.y*a.y-b.x*b.x-b.y*b.y);
 const tiles=slots.map((p,i)=>({...p,...records[i]}));
 function boards(t){
- const zoom=clamp((t-3.2)/3.4),u=zoom*zoom*(3-2*zoom);
+ const zoom=clamp((t-3.2)/3.05),u=zoom*zoom*(3-2*zoom);
  const target=Math.min(1040/cols,1000/rows);
  const side=502*Math.pow(target/502,u);
+ const vertical=side*(1+u*(n===2000?.18:0));
  if(zoom===0){
   type('Same opening. Sides swapped.',540,194,46);
   type('First to connect four wins.',540,897,38,954,gray);
  }
  for(const [i,g] of tiles.entries()){
   if(i>=2&&zoom===0)continue;
-  const x=540+g.x*side,y=550+g.y*side-u*(10+(rows%2?0:side/2));
+  const x=540+g.x*side,y=550+g.y*vertical-u*(10+(rows%2?0:vertical/2));
   if(x+side*.5<0||x-side*.5>1080||y+side*.5<0||y-side*.5>1080)continue;
   const cell=side*.131, ox=x-cell*3, oy=y+cell*2.5;
   if(zoom===0){
@@ -84,7 +87,7 @@ function boards(t){
   }
   c.save();if(i>=2)c.globalAlpha*=clamp(zoom*9);
   for(let a=0;a<7;a++)for(let b=0;b<6;b++)token(ox+a*cell,oy-b*cell,cell*.89,0);
-  const start=i<2?0:2.65+1.85*(i/n);
+  const start=i<2?0:2.53+1.42*(i/n);
   const progress=clamp((t-start)/(i<2?3.05:2.24))*g.drops.length;
   for(let j=0;j<progress;j++){
    const {x:a,y:b,player}=g.drops[j],f=clamp(progress-j);
@@ -98,17 +101,23 @@ function boards(t){
   c.restore();
  }
 }
+let wall;
 function results(t){
- c.globalAlpha=.095;boards(7);c.globalAlpha=1;
- type(n+' games',540,213,90);
+ if(!wall){
+   boards(7);
+   wall=createCanvas(1080,1080);wall.getContext('2d').drawImage(page,0,0);
+   rect(0,0,1080,1080,black);
+ }
+ c.globalAlpha=.095;c.drawImage(wall,0,0);c.globalAlpha=1;
+ type(n.toLocaleString('en-US')+' games',540,213,90);
  const count=Math.min(n,Math.floor(clamp((t-.22)/3.73)*n)),scores=[0,0,0];
- const across=Math.ceil(Math.sqrt(n*2)),pitch=Math.min(69,940/across,418/Math.ceil(n/across));
- const top=520-(Math.ceil(n/across)-1)*pitch/2;
+ const across=n===2000?80:Math.ceil(Math.sqrt(n*2)),pitch=Math.min(69,940/across,418/Math.ceil(n/across));
+ const rowPitch=n===2000?16:pitch,top=520-(Math.ceil(n/across)-1)*rowPitch/2;
  for(let i=0;i<n;i++){
-   const x=540+(i%across-(across-1)/2)*pitch,y=top+Math.floor(i/across)*pitch;
+   const x=540+(i%across-(across-1)/2)*pitch,y=top+Math.floor(i/across)*rowPitch;
    const k=records[i].winner;
    if(i<count)scores[k]++;
-   if(i<count && k===0)rect(x-pitch*.33,y-2,pitch*.66,5,gray);
+   if(i<count && k===0)rect(x-pitch*.33,y-1.5,pitch*.66,3,gray);
    else token(x,y,pitch*.71,i<count?k:0);
  }
  [1,0,2].forEach((id,j)=>{
@@ -119,20 +128,21 @@ function results(t){
 }
 function finish(t){
  const k=ease(t*3);
- type(A+' '+totals[1]+' – '+totals[2]+' '+B,540,411+42*(1-k),92,998);
- type(totals[0]+' draws   /   '+moves.toLocaleString('en-US')+' moves',540,544,43,975,gray);
- type(n/2+' openings. Both sides played.',540,656,38);
+ type(s.title.toUpperCase(),540,262+45*(1-k),110,950);
+ type(totals[1]+' – '+totals[2],540,465,125,921);
+ type(A,312,585,43,310);type(B,768,585,43,310,gray);
+ type(totals[0]+' draws   /   '+moves.toLocaleString('en-US')+' moves',540,694,41,975,gray);
  type(s.url,540,958,42);
 }
 function draw(t){
  rect(0,0,1080,1080,black);
- if(t<2||t>=18){c.globalAlpha=.4;c.drawImage(dust,-50-45*Math.sin(t*1.5),t<2?802:701);c.globalAlpha=1}
- if(t<2)matchup(t);
- else if(t<6)compare(t-2);
+ if(t<2.72||t>=18){c.globalAlpha=.4;c.drawImage(dust,-50-45*Math.sin(t*1.5),t<2.72?802:701);c.globalAlpha=1}
+ if(t<2.72)matchup(t);
+ else if(t<6)compare(t-2.72);
  else if(t<13)boards(t-6);
  else if(t<18)results(t-13);
  else finish(t-18);
- if(t<9.2||t>=13)header();
+ if(t<9.2||t>=13)header(t);
 }
 if(process.argv.includes('--preview')){
  for(const t of [1,4.6,7.3,9.14,10,11,12.85,15,17.5,20]){

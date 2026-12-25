@@ -10,7 +10,7 @@ export function audit(story,games){
     assert.ok(typeof label==='string' && label.trim()&&!/[\r\n]/.test(label));
   assert.equal(weights.length,2);
   for(const pair of weights)assert.ok(pair.length===2&&pair.every(w=>Number.isInteger(w)&&w>0&&w<=99));
-  assert.ok(games.length>=16 && games.length<=400 && games.length%2===0);
+  assert.ok(games.length>=16 && games.length<=2000 && games.length%2===0);
   let moves=0;
   const openings=new Set(), totals=[0,0,0];
   const records=games.map(({first,moves:cols,winner},i)=>{

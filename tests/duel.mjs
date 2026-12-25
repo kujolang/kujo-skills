@@ -4,8 +4,8 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 const {audit,load}=await import(pathToFileURL(resolve('audit.mjs')));
 const {story,totals,moves}=load();
-assert.deepEqual(totals,[19,93,88]);
-assert.equal(moves,4883);
+assert.deepEqual(totals,[141,957,902]);
+assert.equal(moves,47708);
 for(const change of [
  g=>g[0].winner=0,
  g=>g[0].moves.push(0),
