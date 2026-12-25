@@ -1783,6 +1783,10 @@
       "Generate a standalone sound effect"
     ]
   },
+  "kujo-duel": {
+    "should_trigger": ["Use $kujo-duel to film a tournament between two bots", "Make a square video that zooms from paired games into the full tournament wall"],
+    "should_not_trigger": ["Compare CLI benchmarks using Speed Race", "Make a registry catalog mosaic"]
+  },
   "kujo-speed-race": {
     "should_trigger": [
       "Make a Kujo speed video with a square logo for each command",

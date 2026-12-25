@@ -62,6 +62,7 @@ Start with the [skill catalog](SKILLS_INDEX.md). Common entry points include:
 | Build deterministic content relationships | `kujo-contentgraph-workflows` |
 | Make the fixed trust-at-speed release film | `kujo-release-video` |
 | Turn real results into a fast moving tile grid | [`kujo-grid-rush`](skills/kujo-grid-rush/SKILL.md) |
+| Replay two Kujo bots across a wall of games | [`kujo-duel`](skills/kujo-duel/SKILL.md) |
 | Race tools using verified benchmark timings | [`kujo-speed-race`](skills/kujo-speed-race/SKILL.md) |
 | Make a monochrome release, demo or article film with selectable music | `kujo-video-styles` in [dither-proof mode](skills/kujo-video-styles/references/dither-proof.md) |
 | Choose one of ten video styles and its narrator | `kujo-video-styles` |

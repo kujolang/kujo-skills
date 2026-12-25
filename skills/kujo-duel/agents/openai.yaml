@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kujo Duel"
+  short_description: "Show two Kujo bots competing across a wall of games"
+  default_prompt: "Use $kujo-duel to run paired games, animate the actual moves and deliver a square tournament video with verified results."

@@ -60,3 +60,9 @@ for asset in K.svg brand.mjs DepartureMono-Regular.woff2 score.flac; do
   cmp "$grid/$asset" "$speed/$asset"
 done
 (cd "$speed" && node "$root/tests/speed-race.mjs" && node --check film.mjs && node --check tiles.mjs && node --check import-blood.mjs && bash -n render.sh)
+cp -R "$root/skills/kujo-duel" "$profile/"
+duel="$profile/kujo-duel/assets"
+for asset in K.svg brand.mjs DepartureMono-Regular.woff2 score.flac; do
+  cmp "$grid/$asset" "$duel/$asset"
+done
+(cd "$duel" && node "$root/tests/duel.mjs" && node --check film.mjs && bash -n render.sh && cp voice.example.json voice.json && node narrate.mjs --plan)

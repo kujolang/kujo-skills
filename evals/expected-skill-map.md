@@ -116,6 +116,7 @@ Use this map to sanity-check routing fixtures and natural-language trigger behav
 |---|---|
 | Fixed 15-second monochrome trust-at-speed release film | `kujo-release-video` |
 | Fast tile grid, result sorting and a zoom into one measured case | `kujo-grid-rush` |
+| Animate a paired bot tournament with a board wall and audited scores | `kujo-duel` |
 | Race benchmark tools using square logos with measured relative speeds | `kujo-speed-race` |
 | Ten video styles, automatic style selection, or per-style narrator overrides | `kujo-video-styles` |
 

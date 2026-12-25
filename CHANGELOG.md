@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `kujo-duel` for square tournament videos with a Kujo simulator and independent replay checks.
+
 - Add `kujo-speed-race` for measured benchmark animations with square logo tiles and a reproducible Kujo, Blood, Rust and GNU example.
 
 - Add `kujo-grid-rush`, a standalone monochrome 30-second video preset for measured groups of items.
