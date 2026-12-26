@@ -228,7 +228,9 @@
       "what is truthy and falsey in Kujo",
       "my Kujo dictionary missing key crashes, what should I use",
       "convert this old kujo example to current syntax",
-      "explain async await detached spawn and generator progress in Kujo"
+      "explain async await detached spawn and generator progress in Kujo",
+      "use kujo grep with JSON output and bounded file traversal",
+      "write a Kujo std.search visitor that stops after a match limit"
     ]
   },
   "kujo-cross-repo-dogfood-runner": {
