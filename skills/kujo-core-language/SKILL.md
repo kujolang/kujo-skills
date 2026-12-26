@@ -1,6 +1,6 @@
 ---
 name: kujo-core-language
-description: Use this skill when writing, editing, explaining, or reviewing Kujo `.kujo` source code, including syntax, bindings, imports, functions, control flow, collections, truthiness, runtime errors, and VM-first execution defaults.
+description: Use this skill when writing, editing, explaining, or reviewing Kujo `.kujo` source code, including syntax, bindings, imports, functions, control flow, collections, truthiness, native search APIs, runtime errors, and VM-first execution defaults.
 ---
 
 # Kujo Core Language
@@ -34,6 +34,13 @@ Falsey: `false`, `null`, `0`, `0.0`, `""`, `[]`, `{}`.
 Truthy: all other values, including `"false"`.
 
 `&&` and `||` short-circuit and return booleans.
+
+## Native Search
+
+- Use `kujo grep` for local text or byte searches; it returns 0 for a match or informational success, 1 for no result, and 2 for an error.
+- Use `std.search` (`compile`, `visit`, `visit_file`, `visit_paths`, or `visit_files`) for in-process searches instead of launching a helper process. File and traversal functions require filesystem-read capability in restricted execution.
+- Keep explicit limits in search options such as `max_bytes`, `max_matches`, `timeout_ms`, traversal `max_files`, and `max_filesize`; visitor callbacks can stop a scan by returning `false`.
+- Treat the standalone `rg` compatibility executable as an opt-in experimental build, not as a normal installed Kujo command.
 
 ## Agent Gotchas
 
